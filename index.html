@@ -1694,6 +1694,158 @@ button {
   text-align: center;
 }
 
+
+/* ====== v1.3 MULTI-CARD & MEMBER SHARE ====== */
+.multi-card-box {
+  background: rgba(17, 34, 61, 0.94);
+  border: 1.5px solid var(--gold-border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.multi-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.multi-card-num {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-bright);
+}
+.multi-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.multi-card-grid .input {
+  padding: 8px 10px;
+  font-size: 13.5px;
+}
+.share-box {
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 14px;
+}
+.share-mode-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.share-mode-btn {
+  padding: 7px 4px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-sub);
+}
+.share-mode-btn.active {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  color: #081222;
+}
+.sel-chip.mem-on {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10B981;
+  color: #6EE7B7;
+}
+.tag-pill.share {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6EE7B7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+
+/* ====== v1.4 ACCOUNT / LOGIN / PW RESET & PC RESPONSIVE ====== */
+.gate-pw-hint {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.acc-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.acc-status-badge.ok {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6EE7B7;
+}
+.acc-status-badge.warn {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+}
+.user-id-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7DD3FC;
+  margin-right: 4px;
+}
+.pw-temp-box {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#pwResetModal {
+  z-index: 280;
+}
+#accountModal {
+  z-index: 250;
+}
+@media (min-width: 768px) {
+  .app-header {
+    padding-top: 16px;
+  }
+  .header-row, .search-area, .filter-strip, #viewList, #viewProjects {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+  .card-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .proj-group-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bottom-nav {
+    max-width: 640px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 18px 18px 0 0;
+    border-left: 1px solid var(--navy-border);
+    border-right: 1px solid var(--navy-border);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1707,27 +1859,63 @@ button {
       <div class="gate-sub">HIRO SERIES BUSINESS CARD HUB</div>
     </div>
 
-    <!-- 初期申請フォーム -->
+    <!-- ログイン／初期申請フォーム（v1.4 ID・パスワード対応） -->
     <div id="gateFormView">
-      <div class="gate-notice">
-        🔒 <strong>オーナー承認制アプリ</strong><br>
-        初回利用には申請と社長の承認が必要です。HIROタスクに登録済みの場合は、お名前またはログインIDを入力してください。
+      <div class="tabs" style="margin-bottom:14px;">
+        <button type="button" class="tab-btn active" data-gtab="login">🔑 ID・PWログイン</button>
+        <button type="button" class="tab-btn" data-gtab="register">📝 新規申請・初回登録</button>
       </div>
-      <div class="field">
-        <div class="field-label">お名前（必須）</div>
-        <input id="gateName" class="input" type="text" placeholder="例：山田 太郎" autocomplete="name">
+
+      <!-- 既存アカウントログイン（PC・別端末共通） -->
+      <div id="gateLoginPane">
+        <div class="gate-notice">
+          💻 <strong>PC・別端末からも同じアカウントでログイン</strong><br>
+          登録済みのログインIDとパスワードを入力すると、自分の名刺・共有名刺がそのまま表示されます。初めての方は「新規申請」タブへ。
+        </div>
+        <div class="field">
+          <div class="field-label">ログインID</div>
+          <input id="loginIdInput" class="input" type="text" placeholder="例：yamada" autocomplete="username" autocapitalize="none" autocorrect="off">
+        </div>
+        <div class="field">
+          <div class="field-label">パスワード</div>
+          <input id="loginPwInput" class="input" type="password" placeholder="パスワードを入力" autocomplete="current-password">
+        </div>
+        <div id="loginErrorMsg" class="hidden" style="color:#FCA5A5;font-size:12.5px;margin:-4px 0 12px;line-height:1.5;"></div>
+        <button id="btnGateLogin" class="btn btn-gold" type="button">ログインする</button>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted);text-align:center;line-height:1.5;">
+          IDやパスワードを忘れた場合は、社長（オーナー管理）へ確認・仮パスワード発行を依頼してください。
+        </div>
       </div>
-      <div class="field">
-        <div class="field-label">会社名・所属（任意）</div>
-        <input id="gateCompany" class="input" type="text" placeholder="例：株式会社〇〇 / 現場スタッフ">
-      </div>
-      <div class="field">
-        <div class="field-label">HIROタスク ログインID（招待済みの方は入力）</div>
-        <input id="gateLoginId" class="input" type="text" placeholder="任意（例：yamada）" autocomplete="username">
-      </div>
-      <button id="btnGateSubmit" class="btn btn-gold" type="button">利用申請を送信する</button>
-      <div style="margin-top:10px;text-align:center;">
-        <button id="btnGateCheckInvite" class="btn btn-outline btn-sm" type="button" style="width:100%;">招待済みアカウントでログイン確認</button>
+
+      <!-- 新規利用申請・初回パスワード登録 -->
+      <div id="gateRegisterPane" class="hidden">
+        <div class="gate-notice">
+          🔒 <strong>オーナー承認制アプリ（初回登録）</strong><br>
+          ログインIDとパスワードを設定して申請すると、承認後はiPhone・PCどちらからでも同じアカウントで利用できます。招待済みの方もこちらからPW設定できます。
+        </div>
+        <div class="field">
+          <div class="field-label">お名前（必須）</div>
+          <input id="gateName" class="input" type="text" placeholder="例：山田 太郎" autocomplete="name">
+        </div>
+        <div class="field">
+          <div class="field-label">会社名・所属（任意）</div>
+          <input id="gateCompany" class="input" type="text" placeholder="例：株式会社〇〇 / 現場スタッフ">
+        </div>
+        <div class="field">
+          <div class="field-label">希望ログインID（必須・半角英数字推奨）</div>
+          <input id="gateLoginId" class="input" type="text" placeholder="例：yamada（招待済みIDがあれば入力）" autocomplete="username" autocapitalize="none" autocorrect="off">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label">パスワード（4文字以上）</div>
+            <input id="gatePassword" class="input" type="password" placeholder="4文字以上" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <div class="field-label">確認用パスワード</div>
+            <input id="gatePassword2" class="input" type="password" placeholder="もう一度入力" autocomplete="new-password">
+          </div>
+        </div>
+        <button id="btnGateSubmit" class="btn btn-gold" type="button">利用申請・登録を送信する</button>
       </div>
     </div>
 
@@ -1754,7 +1942,7 @@ button {
     </div>
 
     <div style="margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.2.3</span>
+      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.4.0</span>
       <button id="btnGateOwnerPin" type="button" style="font-size:11.5px;color:var(--gold-bright);font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);">
         👑 オーナーPIN認証
       </button>
@@ -1776,6 +1964,10 @@ button {
       <div class="header-actions">
         <button id="btnMyQr" class="icon-btn gold" type="button" title="マイ名刺QR表示">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/></svg>
+        </button>
+        <button id="btnAccountModal" class="icon-btn" type="button" title="アカウント設定（ID・PW・ログアウト）">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="accountAlertDot" class="badge-dot hidden">!</span>
         </button>
         <button id="btnSyncNow" class="sync-pill" type="button" title="最新データに同期">
           <span class="sync-dot" id="syncDot"></span>
@@ -1860,47 +2052,30 @@ button {
       <button class="sheet-close" data-close="editModal" type="button">✕</button>
     </div>
     <div class="sheet-body">
-      <!-- 表・裏 写真スロット -->
-      <div class="photo-grid">
-        <div class="photo-slot">
-          <div class="photo-slot-label">
-            <span>表面</span>
-            <span id="frontPhotoTools" class="hidden">
-              <button type="button" id="btnRotateFront" style="color:var(--gold-bright);font-size:12px;margin-right:6px;">↻回転</button>
-              <button type="button" id="btnClearFront" style="color:#FCA5A5;font-size:12px;">削除</button>
-            </span>
-          </div>
-          <div class="photo-preview-box" id="frontPreviewBox">表面の写真なし</div>
-          <div class="photo-slot-btns">
-            <button type="button" class="cam" id="btnCamFront">📷 撮影</button>
-            <button type="button" id="btnAlbFront">🖼️ 選択</button>
-          </div>
+      <!-- 表面写真スロット（1枚並び撮り・複数選択対応） -->
+      <div class="photo-slot" style="margin-bottom:12px;">
+        <div class="photo-slot-label">
+          <span>名刺写真（表面・複数枚並べて撮影や複数選択もOK）</span>
+          <span id="frontPhotoTools" class="hidden">
+            <button type="button" id="btnRotateFront" style="color:var(--gold-bright);font-size:12px;margin-right:6px;">↻回転</button>
+            <button type="button" id="btnClearFront" style="color:#FCA5A5;font-size:12px;">削除</button>
+          </span>
         </div>
-        <div class="photo-slot">
-          <div class="photo-slot-label">
-            <span>裏面（任意）</span>
-            <span id="backPhotoTools" class="hidden">
-              <button type="button" id="btnRotateBack" style="color:var(--gold-bright);font-size:12px;margin-right:6px;">↻回転</button>
-              <button type="button" id="btnClearBack" style="color:#FCA5A5;font-size:12px;">削除</button>
-            </span>
-          </div>
-          <div class="photo-preview-box" id="backPreviewBox">裏面の写真なし</div>
-          <div class="photo-slot-btns">
-            <button type="button" class="cam" id="btnCamBack">📷 撮影</button>
-            <button type="button" id="btnAlbBack">🖼️ 選択</button>
-          </div>
+        <div class="photo-preview-box" id="frontPreviewBox" style="aspect-ratio:2.1/1;max-height:190px;">名刺の写真なし（複数枚並べて撮っても全員分読み取れます）</div>
+        <div id="editExtraPhotosStrip" class="live-cam-strip hidden" style="margin:4px 0 2px;min-height:50px;"></div>
+        <div class="photo-slot-btns">
+          <button type="button" class="cam" id="btnCamFront">📷 カメラ撮影</button>
+          <button type="button" id="btnAlbFront">🖼️ アルバム選択（複数可）</button>
         </div>
       </div>
 
       <input type="file" id="fileCamFront" accept="image/*" capture="environment" class="hidden">
-      <input type="file" id="fileAlbFront" accept="image/*" class="hidden">
-      <input type="file" id="fileCamBack" accept="image/*" capture="environment" class="hidden">
-      <input type="file" id="fileAlbBack" accept="image/*" class="hidden">
+      <input type="file" id="fileAlbFront" accept="image/*" multiple class="hidden">
 
       <!-- AI自動解析 + テキスト貼り付け補助 -->
       <div style="display:flex;gap:8px;margin-bottom:14px;">
         <button id="btnRunOcr" class="btn btn-gold" type="button" style="flex:1.5;padding:11px 10px;">
-          ✨ AI自動読み取り
+          ✨ AI自動読み取り（複数人対応）
         </button>
         <button id="btnPasteHelper" class="btn btn-outline" type="button" style="flex:1;padding:11px 8px;font-size:12.5px;">
           📋 テキスト振分
@@ -1908,17 +2083,33 @@ button {
       </div>
       <div id="ocrStatusMsg" class="hidden" style="font-size:12px;color:var(--gold-bright);margin:-6px 0 12px;text-align:center;"></div>
 
-      <!-- 社長限定 公開設定トグル -->
-      <div id="editPrivacyBox" class="toggle-box hidden">
-        <div>
-          <div style="font-size:13.5px;font-weight:700;color:var(--gold-bright);">🔒 社長限定（非公開）にする</div>
-          <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">ONにすると一般メンバーには表示されません</div>
+      <!-- 共有範囲・自動反映先メンバー設定（Aさん・Bさん・全員・自分のみ） -->
+      <div id="editShareBox" class="share-box">
+        <div style="font-size:13px;font-weight:700;color:#7DD3FC;margin-bottom:6px;">👥 共有範囲・自動反映先（選択した人のアプリにも自動反映）</div>
+        <div class="share-mode-row">
+          <button type="button" class="share-mode-btn active" data-sharemode="all">🌐 全員に共有</button>
+          <button type="button" class="share-mode-btn" data-sharemode="members">👤 メンバー指定</button>
+          <button type="button" class="share-mode-btn" data-sharemode="private">🔒 自分/社長限定</button>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="fPrivate">
-          <span class="slider"></span>
-        </label>
+        <div id="editShareMembersWrap" class="hidden" style="margin-top:6px;">
+          <div style="font-size:11px;color:var(--text-sub);margin-bottom:5px;">反映したいメンバーをタップ（複数選択可・登録者本人は自動閲覧可）：</div>
+          <div id="editShareMembersChips" class="select-chips"></div>
+        </div>
       </div>
+
+      <!-- 2人目以降が読み取られた時の一括展開エリア -->
+      <div id="multiExtractedWrap" class="hidden" style="margin-bottom:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:13.5px;font-weight:800;color:var(--gold-bright);" id="multiExtractedTitle">📋 複数人の名刺を読み取りました</span>
+          <button type="button" class="mini-btn" id="btnCancelMultiMode">1件入力に戻す</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-sub);margin-bottom:10px;">
+          全員分の内容を確認・修正し、下の「まとめて保存する」を押すと一括登録されます（上の共有範囲・現場・タグが全員に適用されます）。
+        </div>
+        <div id="multiExtractedList"></div>
+      </div>
+
+      <div id="singleFormFields">
 
       <div class="field">
         <div class="field-label">
@@ -2015,6 +2206,7 @@ button {
         </div>
         <textarea id="fMemo" class="textarea" placeholder="資格・つながりやすい時間帯・紹介者・注意点など"></textarea>
       </div>
+      </div><!-- /#singleFormFields -->
     </div>
     <div class="sheet-footer">
       <button class="btn btn-outline" data-close="editModal" type="button" style="flex:0.65;">キャンセル</button>
@@ -2043,12 +2235,8 @@ button {
       <button class="sheet-close" data-close="batchModal" type="button">✕</button>
     </div>
     <div class="sheet-body">
-      <div class="mode-seg">
-        <button type="button" id="btnBatchModeSingle" class="active">表面のみ連続（1枚＝1名刺）</button>
-        <button type="button" id="btnBatchModePair">表・裏ペア（2枚＝1名刺）</button>
-      </div>
       <div id="batchModeHint" style="font-size:12px;color:var(--text-sub);line-height:1.5;margin-bottom:10px;">
-        撮影した1枚ごとに1件の名刺として登録します。電波が悪い現場では「写真だけ先に保存」して事務所で一括AI解析できます。
+        表面を連続撮影または複数選択できます。1枚の写真に複数人並べて撮った場合も人数分を自動抽出します。
       </div>
       <div style="margin-bottom:8px;">
         <button id="btnOpenLiveCam" class="btn btn-gold" type="button" style="padding:13px 14px;font-size:15px;">
@@ -2082,14 +2270,16 @@ button {
         <div id="batchTagsChips" class="select-chips"></div>
       </div>
 
-      <div id="batchPrivateWrap" class="toggle-box hidden">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:var(--gold-bright);">🔒 すべて社長限定（非公開）で登録</div>
+      <div class="share-box" style="margin-top:8px;">
+        <div style="font-size:12.5px;font-weight:700;color:#7DD3FC;margin-bottom:6px;">👥 まとめて登録する名刺の共有範囲・反映先</div>
+        <div class="share-mode-row">
+          <button type="button" class="share-mode-btn active" data-bsharemode="all">🌐 全員に共有</button>
+          <button type="button" class="share-mode-btn" data-bsharemode="members">👤 メンバー指定</button>
+          <button type="button" class="share-mode-btn" data-bsharemode="private">🔒 自分/社長限定</button>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="batchPrivate">
-          <span class="slider"></span>
-        </label>
+        <div id="batchShareMembersWrap" class="hidden" style="margin-top:6px;">
+          <div id="batchShareMembersChips" class="select-chips"></div>
+        </div>
       </div>
 
       <div id="batchProgressWrap" class="hidden" style="margin-top:10px;">
@@ -2147,6 +2337,102 @@ button {
       <button class="sheet-close" data-close="projFilterModal" type="button">✕</button>
     </div>
     <div class="sheet-body" id="projFilterList"></div>
+  </div>
+</div>
+
+<!-- ==================== モーダル：アカウント設定（ID・パスワード・ログアウト） ==================== -->
+<div id="accountModal" class="modal-backdrop hidden">
+  <div class="sheet">
+    <div class="sheet-header">
+      <div class="sheet-title">👤 アカウント設定（PC・別端末連携）</div>
+      <button class="sheet-close" data-close="accountModal" type="button">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="info-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <div id="accSummaryName" style="font-size:15px;font-weight:800;color:var(--white);"></div>
+          <span id="accPwBadge" class="acc-status-badge warn">PW未設定</span>
+        </div>
+        <div id="accSummaryMeta" style="font-size:12px;color:var(--text-sub);line-height:1.5;"></div>
+      </div>
+
+      <div id="accMustChangeBanner" class="banner-warn hidden">
+        <span>🔑 仮パスワードでログイン中です。新しいパスワードを設定してください。</span>
+      </div>
+
+      <div class="field">
+        <div class="field-label">表示名</div>
+        <input id="accName" class="input" type="text" placeholder="例：山田 太郎">
+      </div>
+      <div class="field">
+        <div class="field-label">会社名・所属（任意）</div>
+        <input id="accCompany" class="input" type="text" placeholder="例：株式会社〇〇">
+      </div>
+      <div class="field">
+        <div class="field-label">ログインID（PC・別端末ログイン用）</div>
+        <input id="accLoginId" class="input" type="text" placeholder="例：yamada（半角英数字推奨）" autocapitalize="none" autocorrect="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">新しいパスワード（4文字以上）</div>
+          <input id="accNewPw" class="input" type="password" placeholder="変更時のみ入力" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <div class="field-label">確認用パスワード</div>
+          <input id="accNewPw2" class="input" type="password" placeholder="もう一度入力" autocomplete="new-password">
+        </div>
+      </div>
+      <button id="btnSaveAccount" class="btn btn-gold" type="button" style="margin-bottom:14px;">ID・パスワード設定を保存</button>
+
+      <div class="info-section">
+        <div style="font-size:12.5px;font-weight:700;color:var(--gold-bright);margin-bottom:6px;">💻 PCや他のスマホで開くには</div>
+        <div style="font-size:12px;color:var(--text-sub);line-height:1.55;margin-bottom:8px;">
+          下のURLをPCや別端末で開き、ここで設定した<strong>ログインID</strong>と<strong>パスワード</strong>を入力するだけで、自分の名刺や共有された名刺がそのまま表示されます。
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input class="input" type="text" value="https://hiroapp0617.github.io/hirocard/" readonly style="font-size:12px;padding:7px 9px;">
+          <button id="btnCopyAppUrl" class="btn btn-gold-outline btn-sm" type="button" style="white-space:nowrap;">URLコピー</button>
+        </div>
+      </div>
+
+      <button id="btnLogout" class="btn btn-danger" type="button">🚪 ログアウト（別アカウントへ切替）</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== モーダル：オーナー用 パスワード再設定（仮PW発行） ==================== -->
+<div id="pwResetModal" class="modal-backdrop center hidden">
+  <div class="modal-box">
+    <div class="sheet-header">
+      <div class="sheet-title">🔑 パスワード再設定（仮PW発行）</div>
+      <button class="sheet-close" data-close="pwResetModal" type="button">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="pwResetTargetInfo" style="font-size:13px;font-weight:700;color:var(--gold-bright);margin-bottom:10px;"></div>
+      <p style="font-size:12px;color:var(--text-sub);margin:0 0 12px;line-height:1.5;">
+        仮パスワードを発行しても、このメンバーが登録した名刺や共有設定はそのまま維持されます。
+      </p>
+      <div class="field">
+        <div class="field-label">ログインID（未設定の場合はここで設定）</div>
+        <input id="resetTargetLoginId" class="input" type="text" placeholder="例：yamada" autocapitalize="none" autocorrect="off">
+      </div>
+      <div class="field">
+        <div class="field-label">
+          <span>仮パスワード（4文字以上）</span>
+          <button type="button" id="btnRegenTempPw" class="mic-btn">🎲 自動生成</button>
+        </div>
+        <input id="resetTempPw" class="input" type="text" placeholder="仮パスワード" autocapitalize="none" autocorrect="off">
+      </div>
+      <div id="pwResetDoneBox" class="pw-temp-box hidden">
+        <div style="font-weight:800;color:#6EE7B7;margin-bottom:4px;">✅ 仮パスワードを設定しました！</div>
+        <div id="pwResetSummaryText" style="font-size:12.5px;color:var(--white);white-space:pre-line;"></div>
+        <button id="btnCopyResetInfo" class="btn btn-ok btn-sm" type="button" style="width:100%;margin-top:10px;">📋 LINE送信用テキストをコピー</button>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-outline" data-close="pwResetModal" type="button" style="flex:0.6;">閉じる</button>
+      <button id="btnExecutePwReset" class="btn btn-gold" type="button" style="flex:1.4;">仮PWを確定する</button>
+    </div>
   </div>
 </div>
 
@@ -2294,6 +2580,32 @@ button {
           <div class="mail-opt-sub">クリップボードへコピーします</div>
         </div>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== モーダル：詳細画面からの1タップ共有先編集 ==================== -->
+<div id="quickShareModal" class="modal-backdrop hidden" style="z-index:265;">
+  <div class="sheet">
+    <div class="sheet-header">
+      <div class="sheet-title">👥 共有範囲・反映先メンバーを編集</div>
+      <button class="sheet-close" data-close="quickShareModal" type="button">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div id="quickShareCardLabel" style="font-size:13px;font-weight:700;color:var(--gold-bright);margin-bottom:10px;"></div>
+      <div class="share-mode-row">
+        <button type="button" class="share-mode-btn active" data-qsharemode="all">🌐 全員に共有</button>
+        <button type="button" class="share-mode-btn" data-qsharemode="members">👤 メンバー指定</button>
+        <button type="button" class="share-mode-btn" data-qsharemode="private">🔒 自分/社長限定</button>
+      </div>
+      <div id="quickShareMembersWrap" class="hidden" style="margin-top:10px;">
+        <div style="font-size:12px;color:var(--text-sub);margin-bottom:6px;">自動反映するメンバーを選択（複数選択可）：</div>
+        <div id="quickShareMembersChips" class="select-chips"></div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="btn btn-outline" data-close="quickShareModal" type="button" style="flex:0.65;">キャンセル</button>
+      <button id="btnQuickShareSave" class="btn btn-gold" type="button" style="flex:1.35;">共有設定を保存</button>
     </div>
   </div>
 </div>
@@ -2509,6 +2821,8 @@ button {
   const DB_URL = 'https://hirotasuku-f6d4d-default-rtdb.firebaseio.com';
   const HIROTALK_URL = 'https://hiroapp0617.github.io/hirotalk/';
   const PIN_PREFIX = 'hirotasuku_sec_v3::';
+  const PW_PREFIX = 'hirocard_pw_v1::';
+  const APP_PUBLIC_URL = 'https://hiroapp0617.github.io/hirocard/';
   const DEFAULT_PIN = '0617';
   const IDB_NAME = 'HIROcardDB';
   const IDB_VERSION = 1;
@@ -2532,15 +2846,29 @@ button {
     pendingUsers: [],
     allCardUsers: {},
     taskUsers: {},
-    // 編集状態
+    // 編集状態（v1.3 表面専用＋複数枚/複数人＋メンバー別共有対応）
     editingCardId: null,
     editFrontDataUrl: '',
+    editExtraFrontDataUrls: [],
     editBackDataUrl: '',
     editFrontMediaId: '',
     editBackMediaId: '',
     editTags: new Set(),
     editProjectIds: new Set(),
     editOcrStatus: 'manual',
+    editShareMode: 'all',          // 'all' | 'members' | 'private'
+    editSharedWith: new Set(),     // [uid, ...]
+    multiExtractedCards: [],       // 2人以上一括抽出時の編集リスト
+    // 連続スキャン共有状態
+    batchShareMode: 'all',
+    batchSharedWith: new Set(),
+    // オーナーPWリセット対象
+    pwResetTargetUid: null,
+    pwResetLastCopyText: '',
+    // 1タップ共有先編集状態
+    quickShareCardId: null,
+    quickShareMode: 'all',
+    quickSharedWith: new Set(),
     // 重複解決用の一時保持
     dupCandidate: null,
     dupNewPayload: null,
@@ -2659,6 +2987,19 @@ button {
 
   async function hashPin(pin) {
     return sha256Hex(PIN_PREFIX + String(pin).trim());
+  }
+
+  async function hashPassword(pw) {
+    return sha256Hex(PW_PREFIX + String(pw));
+  }
+
+  function generateTempPassword(len = 6) {
+    const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+    const arr = new Uint8Array(len);
+    crypto.getRandomValues(arr);
+    let out = '';
+    for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+    return out;
   }
 
   function getAllTags() {
@@ -2924,15 +3265,50 @@ button {
     return inputHash === targetHash;
   }
 
+  async function clearAccountLocalCache() {
+    state.cards = [];
+    state.myCard = null;
+    await Promise.all([
+      idbClear('cards').catch(() => {}),
+      idbDelete('kv', 'lastSeq').catch(() => {}),
+      idbDelete('kv', 'myCard').catch(() => {}),
+    ]);
+  }
+
   async function loginAsOwner() {
-    const uid = (state.auth && state.auth.uid) || localStorage.getItem('hirocard_uid') || 'owner_admin';
+    let uid = (state.auth && state.auth.uid) || localStorage.getItem('hirocard_uid') || '';
+    let existing = null;
+    if (navigator.onLine) {
+      try {
+        const allUsers = (await fbGet('cards/users')) || {};
+        if (uid && allUsers[uid]) {
+          existing = allUsers[uid];
+        } else {
+          // 別端末・PCからPIN認証した際、既存の社長アカウントがあれば同じUIDを引き継ぐ
+          const foundAdmin = Object.entries(allUsers).find(([, u]) => u && u.role === 'admin' && u.status === 'approved');
+          if (foundAdmin) {
+            uid = foundAdmin[0];
+            existing = foundAdmin[1];
+          }
+        }
+      } catch {}
+    }
+    if (!uid) uid = 'owner_admin';
+
+    const prevUid = localStorage.getItem('hirocard_uid') || '';
+    if (prevUid && prevUid !== uid) {
+      await clearAccountLocalCache();
+    }
+
     const ownerProfile = {
+      ...(existing || {}),
       id: uid,
       uid,
-      name: (state.auth && state.auth.name) || '社長（オーナー）',
-      company: (state.auth && state.auth.company) || 'HIRO',
+      name: (existing && existing.name) || (state.auth && state.auth.name) || '社長（オーナー）',
+      company: (existing && existing.company) || (state.auth && state.auth.company) || 'HIRO',
       role: 'admin',
       status: 'approved',
+      createdAt: (existing && existing.createdAt) || Date.now(),
       updatedAt: Date.now(),
     };
     state.auth = ownerProfile;
@@ -2940,17 +3316,12 @@ button {
     await idbPut('kv', ownerProfile, 'auth').catch(() => {});
     if (navigator.onLine) {
       try {
-        const existing = await fbGet(`cards/users/${uid}`);
-        await fbPut(`cards/users/${uid}`, {
-          ...(existing || {}),
-          ...ownerProfile,
-          createdAt: (existing && existing.createdAt) || Date.now(),
-        });
+        await fbPut(`cards/users/${uid}`, ownerProfile);
       } catch {}
     }
     $('pinModal').classList.add('hidden');
     showToast('👑 オーナー権限でログインしました');
-    await enterApp();
+    await enterApp(true);
   }
 
   async function bootstrapAuth() {
@@ -2970,7 +3341,7 @@ button {
         } catch {}
       }
       if (state.auth.status === 'approved') {
-        await enterApp();
+        await enterApp(false);
         if (forceOwner && !isAdmin()) openPinModal();
         return;
       }
@@ -2983,14 +3354,113 @@ button {
     if (forceOwner) openPinModal();
   }
 
-  function showGate(mode) {
+  function showGate(mode, defaultTab = 'login') {
     $('appRoot').classList.add('hidden');
     $('gateScreen').classList.remove('hidden');
     $('gateFormView').classList.toggle('hidden', mode !== 'form');
     $('gatePendingView').classList.toggle('hidden', mode !== 'pending');
     $('gateSuspendedView').classList.toggle('hidden', mode !== 'suspended');
+    if (mode === 'form') {
+      setGateTab(defaultTab);
+    }
     if (mode === 'pending' && state.auth) {
       $('gatePendingName').textContent = state.auth.name || '';
+    }
+  }
+
+  function setGateTab(tab) {
+    document.querySelectorAll('[data-gtab]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-gtab') === tab);
+    });
+    $('gateLoginPane').classList.toggle('hidden', tab !== 'login');
+    $('gateRegisterPane').classList.toggle('hidden', tab !== 'register');
+    $('loginErrorMsg').classList.add('hidden');
+  }
+
+  async function loginWithIdPassword() {
+    const loginId = $('loginIdInput').value.trim();
+    const pw = $('loginPwInput').value;
+    const errEl = $('loginErrorMsg');
+    errEl.classList.add('hidden');
+
+    if (!loginId || !pw) {
+      errEl.textContent = 'ログインIDとパスワードを入力してください。';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (!navigator.onLine) {
+      errEl.textContent = 'ログインにはインターネット接続が必要です。';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    const btn = $('btnGateLogin');
+    btn.disabled = true;
+    btn.textContent = 'ログイン確認中...';
+    try {
+      const usersObj = (await fbGet('cards/users')) || {};
+      const targetLower = loginId.toLowerCase();
+      let matchedEntry = null;
+      for (const [k, u] of Object.entries(usersObj)) {
+        if (u && u.loginId && String(u.loginId).trim().toLowerCase() === targetLower) {
+          matchedEntry = [k, u];
+          break;
+        }
+      }
+
+      if (!matchedEntry) {
+        errEl.textContent = 'ログインIDが見つかりません。初めての方は「新規申請・初回登録」タブから登録してください。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const [uid, userObj] = matchedEntry;
+      if (!userObj.pwHash) {
+        errEl.textContent = 'このアカウントはパスワード未設定です。「新規申請・初回登録」タブから同じログインIDでパスワードを設定するか、社長に仮パスワード発行を依頼してください。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const inputHash = await hashPassword(pw);
+      if (inputHash !== userObj.pwHash) {
+        errEl.textContent = 'パスワードが正しくありません。忘れた場合は社長（オーナー管理）に仮パスワード発行を依頼してください。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const prevUid = localStorage.getItem('hirocard_uid') || '';
+      if (prevUid && prevUid !== uid) {
+        await clearAccountLocalCache();
+      }
+
+      const authProfile = { ...userObj, uid };
+      state.auth = authProfile;
+      localStorage.setItem('hirocard_uid', uid);
+      await idbPut('kv', authProfile, 'auth').catch(() => {});
+
+      $('loginPwInput').value = '';
+      if (authProfile.status === 'suspended') {
+        showGate('suspended');
+        return;
+      }
+      if (authProfile.status !== 'approved') {
+        showGate('pending');
+        showToast('承認待ちアカウントです');
+        return;
+      }
+
+      showToast(`👋 ${authProfile.name || loginId} さんとしてログインしました`);
+      await enterApp(true);
+      if (authProfile.mustChangePw) {
+        openAccountModal();
+        showToast('🔑 仮パスワードでログインしました。新しいパスワードを設定してください', 3600);
+      }
+    } catch {
+      errEl.textContent = '通信エラーが発生しました。時間をおいて再度お試しください。';
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'ログインする';
     }
   }
 
@@ -2998,44 +3468,97 @@ button {
     const name = $('gateName').value.trim();
     const company = $('gateCompany').value.trim();
     const loginId = $('gateLoginId').value.trim();
+    const pw1 = $('gatePassword').value;
+    const pw2 = $('gatePassword2').value;
+
     if (!name) {
       showToast('お名前を入力してください');
       return;
     }
-    if (!navigator.onLine) {
-      showToast('初回申請にはインターネット接続が必要です');
+    if (!loginId || loginId.length < 2) {
+      showToast('ログインIDを2文字以上で入力してください');
       return;
     }
+    if (/\s/.test(loginId)) {
+      showToast('ログインIDにスペースは使えません');
+      return;
+    }
+    if (!pw1 || pw1.length < 4) {
+      showToast('パスワードは4文字以上で設定してください');
+      return;
+    }
+    if (pw1 !== pw2) {
+      showToast('確認用パスワードが一致しません');
+      return;
+    }
+    if (!navigator.onLine) {
+      showToast('初回登録にはインターネット接続が必要です');
+      return;
+    }
+
     const btn = $('btnGateSubmit');
     btn.disabled = true;
     btn.textContent = '送信中...';
     try {
-      // 既に招待済みか確認（loginIdまたは名前一致）
       const existingUsers = (await fbGet('cards/users')) || {};
+      const lowerId = loginId.toLowerCase();
       let matchedUid = null;
+      let duplicateUid = null;
+
       for (const [k, u] of Object.entries(existingUsers)) {
         if (!u) continue;
-        if (loginId && u.loginId && u.loginId.toLowerCase() === loginId.toLowerCase()) {
-          matchedUid = k;
+        const uLoginLower = u.loginId ? String(u.loginId).trim().toLowerCase() : '';
+        if (uLoginLower && uLoginLower === lowerId) {
+          if (u.pwHash) {
+            duplicateUid = k;
+          } else {
+            // パスワード未設定の招待済みアカウント等ならそのまま引き継いでPW登録
+            matchedUid = k;
+          }
           break;
         }
-        if (u.status === 'approved' && u.name && normalizeKey(u.name) === normalizeKey(name) && u.invitedFromTask) {
+        if (!matchedUid && u.status === 'approved' && !u.pwHash && u.name && normalizeKey(u.name) === normalizeKey(name) && u.invitedFromTask) {
           matchedUid = k;
-          break;
         }
       }
 
-      if (matchedUid && existingUsers[matchedUid].status === 'approved') {
-        const u = { ...existingUsers[matchedUid], uid: matchedUid };
-        state.auth = u;
-        localStorage.setItem('hirocard_uid', matchedUid);
-        await idbPut('kv', u, 'auth');
-        showToast('招待済みアカウントを確認しました');
-        await enterApp();
+      if (duplicateUid) {
+        showToast('このログインIDは既に登録済みです。「ID・PWログイン」タブからログインしてください', 3600);
         return;
       }
 
-      const uid = localStorage.getItem('hirocard_uid') || genId('u');
+      const pwHash = await hashPassword(pw1);
+
+      if (matchedUid && existingUsers[matchedUid]) {
+        const base = existingUsers[matchedUid];
+        const updatedUser = {
+          ...base,
+          id: matchedUid,
+          uid: matchedUid,
+          name: name || base.name || '',
+          company: company || base.company || '',
+          loginId,
+          pwHash,
+          mustChangePw: false,
+          updatedAt: Date.now(),
+        };
+        await fbPut(`cards/users/${matchedUid}`, updatedUser);
+        state.auth = updatedUser;
+        localStorage.setItem('hirocard_uid', matchedUid);
+        await idbPut('kv', updatedUser, 'auth');
+        $('gatePassword').value = '';
+        $('gatePassword2').value = '';
+        if (updatedUser.status === 'approved') {
+          showToast('✅ 招待済みアカウントにID・パスワードを設定しました！');
+          await enterApp(true);
+        } else {
+          showGate('pending');
+          showToast('利用申請を更新しました');
+        }
+        return;
+      }
+
+      const uid = genId('u');
       localStorage.setItem('hirocard_uid', uid);
       const reqObj = {
         id: uid,
@@ -3043,6 +3566,8 @@ button {
         name,
         company,
         loginId,
+        pwHash,
+        mustChangePw: false,
         role: 'member',
         status: 'pending',
         createdAt: Date.now(),
@@ -3051,14 +3576,145 @@ button {
       await fbPut(`cards/users/${uid}`, reqObj);
       state.auth = reqObj;
       await idbPut('kv', reqObj, 'auth');
+      $('gatePassword').value = '';
+      $('gatePassword2').value = '';
       showGate('pending');
-      showToast('利用申請を送信しました');
+      showToast('利用申請を送信しました（承認後すぐ使えます）');
     } catch (e) {
       showToast('通信エラー：時間をおいて再度お試しください');
     } finally {
       btn.disabled = false;
-      btn.textContent = '利用申請を送信する';
+      btn.textContent = '利用申請・登録を送信する';
     }
+  }
+
+  function updateAccountAlertBadge() {
+    const dot = $('accountAlertDot');
+    if (!dot || !state.auth) return;
+    const needsSetup = !state.auth.loginId || !state.auth.pwHash || Boolean(state.auth.mustChangePw);
+    dot.classList.toggle('hidden', !needsSetup);
+  }
+
+  function openAccountModal() {
+    if (!state.auth) return;
+    const u = state.auth;
+    $('accSummaryName').textContent = `${u.name || 'メンバー'}（${isAdmin() ? '👑 社長' : 'メンバー'}）`;
+    const hasPw = Boolean(u.pwHash);
+    const badge = $('accPwBadge');
+    if (u.mustChangePw) {
+      badge.className = 'acc-status-badge warn';
+      badge.textContent = '仮PW中（要変更）';
+    } else if (u.loginId && hasPw) {
+      badge.className = 'acc-status-badge ok';
+      badge.textContent = '✓ PC連携OK';
+    } else {
+      badge.className = 'acc-status-badge warn';
+      badge.textContent = 'ID/PW未設定';
+    }
+    $('accSummaryMeta').innerHTML = `現在のログインID：<strong>${escHtml(u.loginId || '未設定')}</strong><br>所属：${escHtml(u.company || '未設定')}`;
+    $('accMustChangeBanner').classList.toggle('hidden', !u.mustChangePw);
+    $('accName').value = u.name || '';
+    $('accCompany').value = u.company || '';
+    $('accLoginId').value = u.loginId || '';
+    $('accNewPw').value = '';
+    $('accNewPw2').value = '';
+    $('accountModal').classList.remove('hidden');
+  }
+
+  async function saveAccountSettings() {
+    if (!state.auth || !state.auth.uid) return;
+    if (!navigator.onLine) {
+      showToast('アカウント設定の保存にはインターネット接続が必要です');
+      return;
+    }
+    const name = $('accName').value.trim();
+    const company = $('accCompany').value.trim();
+    const loginId = $('accLoginId').value.trim();
+    const pw1 = $('accNewPw').value;
+    const pw2 = $('accNewPw2').value;
+
+    if (!name) {
+      showToast('表示名を入力してください');
+      return;
+    }
+    if (!loginId || loginId.length < 2) {
+      showToast('ログインIDは2文字以上で入力してください');
+      return;
+    }
+    if (/\s/.test(loginId)) {
+      showToast('ログインIDにスペースは使えません');
+      return;
+    }
+    const hasExistingPw = Boolean(state.auth.pwHash);
+    if (!hasExistingPw && (!pw1 || pw1.length < 4)) {
+      showToast('初回設定のため、パスワードを4文字以上で入力してください');
+      return;
+    }
+    if (pw1) {
+      if (pw1.length < 4) {
+        showToast('パスワードは4文字以上で入力してください');
+        return;
+      }
+      if (pw1 !== pw2) {
+        showToast('確認用パスワードが一致しません');
+        return;
+      }
+    }
+
+    const btn = $('btnSaveAccount');
+    btn.disabled = true;
+    btn.textContent = '保存中...';
+    try {
+      const usersObj = (await fbGet('cards/users')) || {};
+      const lowerId = loginId.toLowerCase();
+      for (const [k, u] of Object.entries(usersObj)) {
+        if (k !== state.auth.uid && u && u.loginId && String(u.loginId).trim().toLowerCase() === lowerId) {
+          showToast('このログインIDは他のメンバーが使用中です');
+          return;
+        }
+      }
+
+      const patch = {
+        name,
+        company,
+        loginId,
+        updatedAt: Date.now(),
+      };
+      if (pw1) {
+        patch.pwHash = await hashPassword(pw1);
+        patch.mustChangePw = false;
+      }
+
+      await fbPatch(`cards/users/${state.auth.uid}`, patch);
+      state.auth = { ...state.auth, ...patch };
+      await idbPut('kv', state.auth, 'auth').catch(() => {});
+      if (state.allCardUsers[state.auth.uid]) {
+        state.allCardUsers[state.auth.uid] = { ...state.allCardUsers[state.auth.uid], ...patch };
+      }
+
+      $('headerUserLabel').textContent = `${state.auth.name || 'メンバー'}（${isAdmin() ? '👑 社長' : 'メンバー'}）`;
+      updateAccountAlertBadge();
+      $('accountModal').classList.add('hidden');
+      showToast('✅ ID・パスワードを保存しました！PCや別端末からもログインできます', 3200);
+    } catch {
+      showToast('保存に失敗しました');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'ID・パスワード設定を保存';
+    }
+  }
+
+  async function logoutCurrentUser() {
+    if (!confirm('ログアウトしますか？
+再度ログイン画面が表示されます。')) return;
+    state.auth = null;
+    localStorage.removeItem('hirocard_uid');
+    await idbDelete('kv', 'auth').catch(() => {});
+    await clearAccountLocalCache();
+    $('accountModal').classList.add('hidden');
+    $('ownerModal').classList.add('hidden');
+    showGate('form', 'login');
+    showToast('ログアウトしました');
   }
 
   async function recheckApproval() {
@@ -3096,7 +3752,7 @@ button {
   /* =========================================================================
    * 8. アプリ起動・爆速同期・オフラインキュー処理
    * ========================================================================= */
-  async function enterApp() {
+  async function enterApp(forceFullSync = false) {
     $('gateScreen').classList.add('hidden');
     $('appRoot').classList.remove('hidden');
 
@@ -3104,8 +3760,7 @@ button {
     $('headerUserLabel').textContent = `${state.auth.name || 'メンバー'}（${admin ? '👑 社長' : 'メンバー'}）`;
     $('btnOwnerPanel').classList.toggle('hidden', !admin);
     $('btnCsvExport').classList.toggle('hidden', !admin);
-    $('editPrivacyBox').classList.toggle('hidden', !admin);
-    $('batchPrivateWrap').classList.toggle('hidden', !admin);
+    updateAccountAlertBadge();
 
     // 1. まずローカルIndexedDBから0ms即表示
     await loadLocalCache();
@@ -3113,17 +3768,21 @@ button {
     renderCurrentView();
 
     // 2. バックグラウンドでFirebaseピンポイント同期
-    await syncWithServer(false);
+    await syncWithServer(forceFullSync);
   }
 
   async function loadLocalCache() {
     try {
-      const [cards, projects, cfg, myCard] = await Promise.all([
+      const [cards, projects, cfg, myCard, cachedUsers] = await Promise.all([
         idbGetAll('cards'),
         idbGet('kv', 'projects'),
         idbGet('kv', 'config'),
         idbGet('kv', 'myCard'),
+        idbGet('kv', 'allCardUsers'),
       ]);
+      if (cachedUsers && typeof cachedUsers === 'object') {
+        state.allCardUsers = cachedUsers;
+      }
       state.cards = Array.isArray(cards) ? cards : [];
       state.projects = Array.isArray(projects) ? projects : [];
       if (cfg && typeof cfg === 'object') {
@@ -3227,11 +3886,14 @@ button {
         await idbPut('kv', projs, 'projects').catch(() => {});
       }
 
-      // オーナーは未承認申請バッジを更新
-      if (isAdmin()) {
-        const usersObj = (await fbGet('cards/users').catch(() => null)) || {};
+      // 全メンバー一覧を取得（共有先メンバー選択＆承認バッジ更新用）
+      const usersObj = (await fbGet('cards/users').catch(() => null)) || {};
+      if (usersObj && typeof usersObj === 'object') {
         state.allCardUsers = usersObj;
-        const pend = Object.values(usersObj).filter((u) => u && u.status === 'pending');
+        await idbPut('kv', usersObj, 'allCardUsers').catch(() => {});
+      }
+      if (isAdmin()) {
+        const pend = Object.values(state.allCardUsers || {}).filter((u) => u && u.status === 'pending');
         state.pendingUsers = pend;
         const badge = $('pendingUserBadge');
         badge.textContent = pend.length;
@@ -3275,9 +3937,37 @@ button {
   /* =========================================================================
    * 9. フィルタ・検索・描画
    * ========================================================================= */
+  function canCurrentUserViewCard(c) {
+    if (!c) return false;
+    if (isAdmin()) return true;
+    const myUid = (state.auth && state.auth.uid) || '';
+    // 自分が登録した名刺は常に表示
+    if (myUid && c.createdBy === myUid) return true;
+    const mode = c.shareMode || (c.isPrivate ? 'private' : 'all');
+    if (mode === 'all') return true;
+    if (mode === 'members') {
+      const list = Array.isArray(c.sharedWith) ? c.sharedWith : [];
+      return Boolean(myUid && list.includes(myUid));
+    }
+    return false;
+  }
+
   function getVisibleCards() {
-    const admin = isAdmin();
-    return state.cards.filter((c) => admin || !c.isPrivate);
+    return state.cards.filter(canCurrentUserViewCard);
+  }
+
+  function getShareBadgeHtml(c) {
+    const mode = c.shareMode || (c.isPrivate ? 'private' : 'all');
+    if (mode === 'private') {
+      return `<span class="tag-pill priv">🔒 非公開</span>`;
+    }
+    if (mode === 'members') {
+      const list = Array.isArray(c.sharedWith) ? c.sharedWith : [];
+      const names = list.map((uid) => (state.allCardUsers[uid] && state.allCardUsers[uid].name) || '').filter(Boolean);
+      const label = names.length ? `👥 ${names.slice(0, 2).join('・')}${names.length > 2 ? '他' : ''}` : '👥 メンバー指定';
+      return `<span class="tag-pill share">${escHtml(label)}</span>`;
+    }
+    return '';
   }
 
   function getFilteredCards() {
@@ -3384,7 +4074,7 @@ button {
       const pname = projMap.get(pid);
       return pname ? `<span class="tag-pill proj">🏗️ ${escHtml(pname)}</span>` : '';
     }).join('');
-    const privBadge = (isAdmin() && c.isPrivate) ? `<span class="tag-pill priv">🔒 社長限定</span>` : '';
+    const privBadge = getShareBadgeHtml(c);
     const pendBadge = c.ocrStatus === 'pending' ? `<span class="tag-pill pending">⏳ AI未解析</span>` : '';
 
     return `
@@ -3509,15 +4199,86 @@ button {
   /* =========================================================================
    * 10. 名刺登録・編集モーダル & AI-OCR・音声入力・テキスト振分
    * ========================================================================= */
+  function getShareableMembersList() {
+    const myUid = (state.auth && state.auth.uid) || '';
+    return Object.entries(state.allCardUsers || {})
+      .map(([k, u]) => ({ ...(u || {}), uid: k }))
+      .filter((u) => u && u.status === 'approved' && u.uid !== myUid);
+  }
+
+  function renderShareMembersChips(containerId, selectedSet, attrName) {
+    const members = getShareableMembersList();
+    const el = $(containerId);
+    if (!el) return;
+    if (!members.length) {
+      el.innerHTML = `<span style="font-size:11.5px;color:var(--text-muted);">共有可能なメンバーがいません（オーナー管理で承認されたメンバーがここに表示されます）</span>`;
+      return;
+    }
+    el.innerHTML = members.map((m) => `
+      <button type="button" class="sel-chip ${selectedSet.has(m.uid) ? 'mem-on' : ''}" ${attrName}="${escHtml(m.uid)}">
+        ${selectedSet.has(m.uid) ? '✓ ' : ''}${m.role === 'admin' ? '👑 ' : '👤 '}${escHtml(m.name || 'メンバー')}
+      </button>
+    `).join('');
+  }
+
+  function updateEditShareUI() {
+    document.querySelectorAll('[data-sharemode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-sharemode') === state.editShareMode);
+    });
+    $('editShareMembersWrap').classList.toggle('hidden', state.editShareMode !== 'members');
+    if (state.editShareMode === 'members') {
+      renderShareMembersChips('editShareMembersChips', state.editSharedWith, 'data-eshareuid');
+    }
+  }
+
+  function renderMultiExtractedList() {
+    const wrap = $('multiExtractedWrap');
+    const singleWrap = $('singleFormFields');
+    const cards = state.multiExtractedCards || [];
+    if (cards.length <= 1) {
+      wrap.classList.add('hidden');
+      singleWrap.classList.remove('hidden');
+      $('btnSaveCard').textContent = '保存する';
+      return;
+    }
+    wrap.classList.remove('hidden');
+    singleWrap.classList.add('hidden');
+    $('multiExtractedTitle').textContent = `📋 ${cards.length}人分の名刺を読み取りました`;
+    $('btnSaveCard').textContent = `✨ ${cards.length}件まとめて保存する`;
+
+    $('multiExtractedList').innerHTML = cards.map((c, idx) => `
+      <div class="multi-card-box" data-mc-idx="${idx}">
+        <div class="multi-card-head">
+          <span class="multi-card-num">👤 ${idx + 1}人目</span>
+          <button type="button" class="btn btn-danger btn-sm" data-mc-del="${idx}" style="padding:4px 9px;font-size:11px;">削除</button>
+        </div>
+        <div class="multi-card-grid">
+          <input class="input" data-mc-field="name" data-mc-i="${idx}" placeholder="氏名" value="${escHtml(c.name || '')}">
+          <input class="input" data-mc-field="nameKana" data-mc-i="${idx}" placeholder="フリガナ" value="${escHtml(c.nameKana || '')}">
+          <input class="input" data-mc-field="company" data-mc-i="${idx}" placeholder="会社名" value="${escHtml(c.company || '')}">
+          <input class="input" data-mc-field="title" data-mc-i="${idx}" placeholder="部署・役職" value="${escHtml([c.dept, c.title].filter(Boolean).join(' / '))}">
+          <input class="input" data-mc-field="mobile" data-mc-i="${idx}" placeholder="携帯電話" value="${escHtml(c.mobile || '')}">
+          <input class="input" data-mc-field="tel" data-mc-i="${idx}" placeholder="会社電話" value="${escHtml(c.tel || '')}">
+          <input class="input" data-mc-field="email" data-mc-i="${idx}" placeholder="メール" value="${escHtml(c.email || '')}">
+          <input class="input" data-mc-field="address" data-mc-i="${idx}" placeholder="住所" value="${escHtml(c.address || '')}">
+        </div>
+      </div>
+    `).join('');
+  }
+
   async function openEditModal(cardId) {
     state.editingCardId = cardId || null;
     state.editFrontDataUrl = '';
+    state.editExtraFrontDataUrls = [];
     state.editBackDataUrl = '';
     state.editFrontMediaId = '';
     state.editBackMediaId = '';
     state.editTags = new Set();
     state.editProjectIds = new Set();
     state.editOcrStatus = 'manual';
+    state.editShareMode = 'all';
+    state.editSharedWith = new Set();
+    state.multiExtractedCards = [];
 
     const card = cardId ? state.cards.find((c) => c.id === cardId) : null;
     $('editModalTitle').textContent = card ? '✏️ 名刺を編集' : '📸 名刺を登録';
@@ -3538,7 +4299,6 @@ button {
     $('fUrl').value = card ? (card.url || '') : '';
     $('fExchangeDate').value = card ? (card.exchangeDate || todayStr()) : todayStr();
     $('fMemo').value = card ? (card.memo || '') : '';
-    $('fPrivate').checked = card ? Boolean(card.isPrivate) : false;
 
     if (card) {
       (card.tags || []).forEach((t) => state.editTags.add(t));
@@ -3546,11 +4306,10 @@ button {
       state.editFrontMediaId = card.frontMediaId || '';
       state.editBackMediaId = card.backMediaId || '';
       state.editOcrStatus = card.ocrStatus || 'done';
+      state.editShareMode = card.shareMode || (card.isPrivate ? 'private' : 'all');
+      (card.sharedWith || []).forEach((uid) => state.editSharedWith.add(uid));
       if (card.frontMediaId) {
         state.editFrontDataUrl = await getMediaDataUrl(card.frontMediaId);
-      }
-      if (card.backMediaId) {
-        state.editBackDataUrl = await getMediaDataUrl(card.backMediaId);
       }
     }
 
@@ -3560,25 +4319,33 @@ button {
     $('editProjShowArchived').checked = false;
     renderEditPhotos();
     renderEditChips();
+    updateEditShareUI();
+    renderMultiExtractedList();
     $('editModal').classList.remove('hidden');
   }
 
   function renderEditPhotos() {
     const fBox = $('frontPreviewBox');
-    const bBox = $('backPreviewBox');
+    const extraStrip = $('editExtraPhotosStrip');
     if (state.editFrontDataUrl) {
-      fBox.innerHTML = `<img src="${state.editFrontDataUrl}" alt="表面">`;
+      fBox.innerHTML = `<img src="${state.editFrontDataUrl}" alt="名刺表面">`;
       $('frontPhotoTools').classList.remove('hidden');
     } else {
-      fBox.textContent = '表面の写真なし';
+      fBox.textContent = '名刺の写真なし（複数枚並べて撮っても全員分読み取れます）';
       $('frontPhotoTools').classList.add('hidden');
     }
-    if (state.editBackDataUrl) {
-      bBox.innerHTML = `<img src="${state.editBackDataUrl}" alt="裏面">`;
-      $('backPhotoTools').classList.remove('hidden');
+    const extras = state.editExtraFrontDataUrls || [];
+    if (extras.length > 0) {
+      extraStrip.classList.remove('hidden');
+      extraStrip.innerHTML = extras.map((url, idx) => `
+        <div class="live-strip-item" data-efdel="${idx}" title="タップで削除">
+          <img src="${url}" alt="追加${idx + 2}">
+          <span class="live-strip-tag">${idx + 2}枚目</span>
+        </div>
+      `).join('');
     } else {
-      bBox.textContent = '裏面の写真なし';
-      $('backPhotoTools').classList.add('hidden');
+      extraStrip.classList.add('hidden');
+      extraStrip.innerHTML = '';
     }
   }
 
@@ -3589,7 +4356,6 @@ button {
       if (!q) return true;
       return `${p.name || ''} ${p.client || ''}`.toLowerCase().includes(q);
     });
-    // 選択済みを先頭に並べて視認性アップ
     list.sort((a, b) => (selectedSet.has(b.id) - selectedSet.has(a.id)) || (a.archived - b.archived) || (b.updatedAt - a.updatedAt));
     if (!list.length) {
       return `<span style="font-size:12px;color:var(--text-muted);padding:4px;">${state.projects.length ? '該当する現場がありません' : 'HIROタスクの現場データがありません'}</span>`;
@@ -3615,7 +4381,7 @@ button {
     );
   }
 
-  async function callOcrWorker(frontDataUrl, backDataUrl) {
+  async function callOcrWorker(imagesOrFront, legacyBackDataUrl = '') {
     const base = (state.config.workerUrl || '').trim().replace(/\/+$/, '');
     if (!base) {
       throw new Error('NO_WORKER_URL');
@@ -3627,12 +4393,16 @@ button {
     if (state.config.ocrSecret) {
       headers['X-HIRO-Secret'] = state.config.ocrSecret;
     }
+    const images = Array.isArray(imagesOrFront)
+      ? imagesOrFront.filter(Boolean)
+      : [imagesOrFront, legacyBackDataUrl].filter(Boolean);
+
     const res = await fetch(`${base}/ocr`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
-        frontImage: frontDataUrl,
-        backImage: backDataUrl || '',
+        images,
+        frontImage: images[0] || '',
         availableTags: getAllTags(),
       }),
     });
@@ -3640,47 +4410,70 @@ button {
     if (!res.ok || !json.ok) {
       throw new Error(json.error || `OCR通信エラー (HTTP ${res.status})`);
     }
-    return json.data || {};
+    if (Array.isArray(json.cards) && json.cards.length > 0) {
+      return json.cards;
+    }
+    return json.data ? [json.data] : [];
   }
 
   async function runSingleOcr() {
-    if (!state.editFrontDataUrl) {
-      showToast('先に表面の名刺写真を撮影・選択してください');
+    const allImages = [state.editFrontDataUrl, ...(state.editExtraFrontDataUrls || [])].filter(Boolean);
+    if (!allImages.length) {
+      showToast('先に名刺写真を撮影・選択してください');
       return;
     }
     const btn = $('btnRunOcr');
     const statusEl = $('ocrStatusMsg');
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> AI解析中...';
-    statusEl.textContent = '名刺を解析しています（数秒かかります）...';
+    statusEl.textContent = '名刺を解析しています（複数人写っている場合は全員分抽出します）...';
     statusEl.classList.remove('hidden');
 
     try {
-      const d = await callOcrWorker(state.editFrontDataUrl, state.editBackDataUrl);
-      if (d.name) $('fName').value = d.name;
-      if (d.nameKana) $('fNameKana').value = d.nameKana;
-      if (d.company) $('fCompany').value = d.company;
-      if (d.companyKana) $('fCompanyKana').value = d.companyKana;
-      if (d.dept) $('fDept').value = d.dept;
-      if (d.title) $('fTitle').value = d.title;
-      if (d.mobile) $('fMobile').value = d.mobile;
-      if (d.tel) $('fTel').value = d.tel;
-      if (d.fax) $('fFax').value = d.fax;
-      if (d.email) $('fEmail').value = d.email;
-      if (d.zip) $('fZip').value = d.zip;
-      if (d.address) $('fAddress').value = d.address;
-      if (d.url) $('fUrl').value = d.url;
-      if (d.memo) {
-        const cur = $('fMemo').value.trim();
-        $('fMemo').value = cur ? `${cur}\n${d.memo}` : d.memo;
-      }
-      if (Array.isArray(d.suggestedTags)) {
-        d.suggestedTags.forEach((t) => state.editTags.add(t));
+      const cards = await callOcrWorker(allImages);
+      if (cards.length > 1) {
+        // 2人以上読み取られた場合は複数カード確認UIを展開
+        state.multiExtractedCards = cards.map((d, i) => ({
+          ...d,
+          sourceImage: allImages[i] || allImages[0] || '',
+        }));
+        const autoTags = new Set();
+        cards.forEach((d) => (d.suggestedTags || []).forEach((t) => autoTags.add(t)));
+        autoTags.forEach((t) => state.editTags.add(t));
         renderEditChips();
+        renderMultiExtractedList();
+        state.editOcrStatus = 'done';
+        statusEl.textContent = `✅ ${cards.length}人分の名刺を読み取りました！下に全員分を展開しています。`;
+        showToast(`✨ ${cards.length}人分の名刺を読み取りました！`);
+      } else {
+        const d = cards[0] || {};
+        state.multiExtractedCards = [];
+        renderMultiExtractedList();
+        if (d.name) $('fName').value = d.name;
+        if (d.nameKana) $('fNameKana').value = d.nameKana;
+        if (d.company) $('fCompany').value = d.company;
+        if (d.companyKana) $('fCompanyKana').value = d.companyKana;
+        if (d.dept) $('fDept').value = d.dept;
+        if (d.title) $('fTitle').value = d.title;
+        if (d.mobile) $('fMobile').value = d.mobile;
+        if (d.tel) $('fTel').value = d.tel;
+        if (d.fax) $('fFax').value = d.fax;
+        if (d.email) $('fEmail').value = d.email;
+        if (d.zip) $('fZip').value = d.zip;
+        if (d.address) $('fAddress').value = d.address;
+        if (d.url) $('fUrl').value = d.url;
+        if (d.memo) {
+          const cur = $('fMemo').value.trim();
+          $('fMemo').value = cur ? `${cur}\n${d.memo}` : d.memo;
+        }
+        if (Array.isArray(d.suggestedTags)) {
+          d.suggestedTags.forEach((t) => state.editTags.add(t));
+          renderEditChips();
+        }
+        state.editOcrStatus = 'done';
+        statusEl.textContent = '✅ AI読み取りが完了しました！内容を確認して保存してください。';
+        showToast('✨ AI読み取り完了');
       }
-      state.editOcrStatus = 'done';
-      statusEl.textContent = '✅ AI読み取りが完了しました！内容を確認して保存してください。';
-      showToast('✨ AI読み取り完了');
     } catch (err) {
       if (err.message === 'NO_WORKER_URL') {
         statusEl.textContent = '⚠️ AI-OCR中継URLが未設定です。そのまま保存すると「AI未解析」として記録され、オーナー設定後に一括解析できます。';
@@ -3697,86 +4490,26 @@ button {
       }
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '✨ AI自動読み取り';
+      btn.innerHTML = '✨ AI自動読み取り（複数人対応）';
     }
   }
-
-  // テキスト貼り付け自動振り分け（オフライン／iPhoneライブテキスト補助）
-  function parsePastedCardText(raw) {
-    const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    const out = {};
-    const emailM = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-    if (emailM) out.email = emailM[0];
-    const urlM = raw.match(/https?:\/\/[^\s]+/i);
-    if (urlM) out.url = urlM[0];
-    const zipM = raw.match(/〒?\s*(\d{3}[-ー－]\d{4})/);
-    if (zipM) out.zip = zipM[1].replace(/[ー－]/g, '-');
-
-    const phones = raw.match(/(?:0\d{1,4}[-ー－\s]?\d{1,4}[-ー－\s]?\d{3,4})/g) || [];
-    for (const pRaw of phones) {
-      const p = pRaw.replace(/[ー－\s]/g, '-');
-      const idx = raw.indexOf(pRaw);
-      const before = raw.slice(Math.max(0, idx - 8), idx).toUpperCase();
-      if (before.includes('FAX') || before.includes('F:')) {
-        if (!out.fax) out.fax = p;
-      } else if (/^0[789]0/.test(p)) {
-        if (!out.mobile) out.mobile = p;
-      } else {
-        if (!out.tel) out.tel = p;
-      }
-    }
-
-    for (const line of lines) {
-      if (!out.company && /(株式会社|有限会社|合同会社|建築|建設|工業|工務店|電気|設備|塗装|設計|商会|商事|組)/.test(line)) {
-        out.company = line;
-      }
-      if (!out.address && /(都|道|府|県).+(市|区|町|村)/.test(line)) {
-        out.address = line.replace(/〒?\s*\d{3}[-ー－]\d{4}\s*/, '');
-      }
-      if (!out.title && /(代表取締役|社長|専務|常務|部長|課長|係長|主任|所長|現場代理人|マネージャー|店長)/.test(line)) {
-        out.title = line;
-      }
-    }
-    return out;
-  }
-
-  // 音声入力（Web Speech API）
-  function startVoiceInput(targetInputId, btnEl) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      showToast('このブラウザは音声入力に未対応です（iPhoneキーボードのマイクをご利用ください）', 3200);
-      return;
-    }
-    const rec = new SR();
-    rec.lang = 'ja-JP';
-    rec.interimResults = false;
-    btnEl.classList.add('recording');
-    btnEl.textContent = '🔴 聞き取り中...';
-    rec.onresult = (ev) => {
-      const text = ev.results[0][0].transcript;
-      const inp = $(targetInputId);
-      if (targetInputId === 'fMemo' && inp.value.trim()) {
-        inp.value = inp.value.trim() + '\n' + text;
-      } else {
-        inp.value = text;
-      }
-      showToast('音声を入力しました');
-    };
-    rec.onerror = () => showToast('音声認識を中止しました');
-    rec.onend = () => {
-      btnEl.classList.remove('recording');
-      btnEl.textContent = '🎤 音声入力';
-    };
-    rec.start();
-  }
-
   /* =========================================================================
    * 11. 保存・重複検知（異動・昇進履歴保存）
    * ========================================================================= */
+  function buildShareFields(mode, sharedSet) {
+    const cleanMode = mode || 'all';
+    const list = cleanMode === 'members' ? Array.from(sharedSet || []) : [];
+    return {
+      shareMode: cleanMode,
+      sharedWith: list,
+      isPrivate: cleanMode !== 'all',
+    };
+  }
+
   function collectEditFormPayload() {
     const name = $('fName').value.trim();
     const company = $('fCompany').value.trim();
-    const hasPhoto = Boolean(state.editFrontDataUrl || state.editBackDataUrl);
+    const hasPhoto = Boolean(state.editFrontDataUrl);
 
     let ocrStatus = state.editOcrStatus;
     if (!name && !company && hasPhoto) {
@@ -3803,7 +4536,7 @@ button {
       projectIds: Array.from(state.editProjectIds),
       exchangeDate: $('fExchangeDate').value || todayStr(),
       memo: $('fMemo').value.trim(),
-      isPrivate: isAdmin() ? $('fPrivate').checked : false,
+      ...buildShareFields(state.editShareMode, state.editSharedWith),
       ocrStatus,
     };
   }
@@ -3886,6 +4619,71 @@ button {
   }
 
   async function handleSaveCardClick() {
+    // 2人以上一括抽出モード時の一括保存処理
+    if (Array.isArray(state.multiExtractedCards) && state.multiExtractedCards.length > 1) {
+      const btn = $('btnSaveCard');
+      btn.disabled = true;
+      btn.textContent = 'まとめて保存中...';
+      try {
+        const nowBase = Date.now();
+        const actor = (state.auth && state.auth.name) || 'メンバー';
+        const shareObj = buildShareFields(state.editShareMode, state.editSharedWith);
+        const tags = Array.from(state.editTags);
+        const projectIds = Array.from(state.editProjectIds);
+        const exDate = $('fExchangeDate').value || todayStr();
+
+        let saved = 0;
+        for (let i = 0; i < state.multiExtractedCards.length; i++) {
+          const item = state.multiExtractedCards[i];
+          if (!item.name && !item.company && !item.mobile && !item.tel) continue;
+          const now = nowBase + i;
+          const cardObj = {
+            id: genId('c'),
+            company: String(item.company || '').trim(),
+            companyKana: String(item.companyKana || '').trim(),
+            dept: String(item.dept || '').trim(),
+            title: String(item.title || '').trim(),
+            name: String(item.name || '').trim(),
+            nameKana: String(item.nameKana || '').trim(),
+            tel: String(item.tel || '').trim(),
+            mobile: String(item.mobile || '').trim(),
+            fax: String(item.fax || '').trim(),
+            email: String(item.email || '').trim(),
+            zip: String(item.zip || '').trim().replace(/^〒/, ''),
+            address: String(item.address || '').trim(),
+            url: String(item.url || '').trim(),
+            tags: Array.from(new Set([...tags, ...(item.suggestedTags || [])])),
+            projectIds,
+            exchangeDate: exDate,
+            memo: String(item.memo || '').trim(),
+            ...shareObj,
+            frontMediaId: item.sourceImage ? genId('cm') : '',
+            backMediaId: '',
+            ocrStatus: 'done',
+            history: [],
+            createdBy: state.auth.uid,
+            createdByName: actor,
+            createdAt: now,
+            updatedAt: now,
+            updatedBy: actor,
+          };
+          await persistCardRecord(cardObj, item.sourceImage || '', '');
+          saved++;
+        }
+        state.multiExtractedCards = [];
+        $('editModal').classList.add('hidden');
+        renderFilterStrip();
+        renderCurrentView();
+        showToast(`✨ ${saved}件の名刺をまとめて登録しました！`);
+      } catch {
+        showToast('一括保存に失敗しました');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '保存する';
+      }
+      return;
+    }
+
     const payload = collectEditFormPayload();
     if (!payload.name && !payload.company && !state.editFrontDataUrl) {
       showToast('写真、氏名、または会社名のいずれかを入力してください');
@@ -4034,6 +4832,16 @@ button {
   /* =========================================================================
    * 12. 連続スキャンモード（表面連続／表裏ペア・複数現場・複数タグ対応）& 一括AI解析
    * ========================================================================= */
+  function updateBatchShareUI() {
+    document.querySelectorAll('[data-bsharemode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-bsharemode') === state.batchShareMode);
+    });
+    $('batchShareMembersWrap').classList.toggle('hidden', state.batchShareMode !== 'members');
+    if (state.batchShareMode === 'members') {
+      renderShareMembersChips('batchShareMembersChips', state.batchSharedWith, 'data-bshareuid');
+    }
+  }
+
   function openBatchModal() {
     state.batchPhotos = [];
     state.batchMode = 'single';
@@ -4041,24 +4849,15 @@ button {
     state.batchTags = new Set();
     state.batchProjQuery = '';
     state.batchProjShowArchived = false;
+    state.batchShareMode = 'all';
+    state.batchSharedWith = new Set();
     $('batchProjSearch').value = '';
     $('batchProjShowArchived').checked = false;
-    $('batchPrivate').checked = false;
     $('batchProgressWrap').classList.add('hidden');
-    updateBatchModeUI();
+    updateBatchShareUI();
     renderBatchGrid();
     renderBatchChips();
     $('batchModal').classList.remove('hidden');
-  }
-
-  function updateBatchModeUI() {
-    const isPair = state.batchMode === 'pair';
-    $('btnBatchModeSingle').classList.toggle('active', !isPair);
-    $('btnBatchModePair').classList.toggle('active', isPair);
-    $('batchModeHint').textContent = isPair
-      ? '奇数枚目＝表面、偶数枚目＝裏面として2枚セットで1名刺に登録します（表裏まとめてAI解析対応）。'
-      : '撮影した1枚ごとに1件の名刺として登録します。電波が悪い現場では「写真だけ先に保存」して事務所で一括AI解析できます。';
-    renderBatchGrid();
   }
 
   function renderBatchChips() {
@@ -4076,26 +4875,14 @@ button {
 
   function renderBatchGrid() {
     const n = state.batchPhotos.length;
-    const isPair = state.batchMode === 'pair';
-    const cardEst = isPair ? Math.ceil(n / 2) : n;
-    $('batchCountLabel').textContent = isPair
-      ? `選択中：${n}枚（名刺 ${cardEst}件分）`
-      : `選択中：${n}枚`;
-    $('batchThumbGrid').innerHTML = state.batchPhotos.map((p, idx) => {
-      const badge = isPair
-        ? `#${Math.floor(idx / 2) + 1} ${idx % 2 === 0 ? '表' : '裏'}`
-        : `#${idx + 1}`;
-      const mediaHtml = p.dataUrl
-        ? `<img src="${p.dataUrl}" alt="名刺${idx + 1}">`
-        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted);">裏面なし</div>`;
-      return `
-        <div class="batch-thumb">
-          ${mediaHtml}
-          <span class="batch-num">${badge}</span>
-          <button type="button" class="batch-del" data-bdel="${idx}">✕</button>
-        </div>
-      `;
-    }).join('');
+    $('batchCountLabel').textContent = `選択中：${n}枚`;
+    $('batchThumbGrid').innerHTML = state.batchPhotos.map((p, idx) => `
+      <div class="batch-thumb">
+        <img src="${p.dataUrl}" alt="名刺${idx + 1}">
+        <span class="batch-num">#${idx + 1}</span>
+        <button type="button" class="batch-del" data-bdel="${idx}">✕</button>
+      </div>
+    `).join('');
   }
 
   async function processBatchScan(runAi) {
@@ -4108,91 +4895,86 @@ button {
       runAi = false;
     }
 
-    const pairs = [];
-    if (state.batchMode === 'pair') {
-      for (let i = 0; i < state.batchPhotos.length; i += 2) {
-        pairs.push({
-          front: state.batchPhotos[i].dataUrl,
-          back: state.batchPhotos[i + 1] ? state.batchPhotos[i + 1].dataUrl : '',
-        });
-      }
-    } else {
-      for (const item of state.batchPhotos) {
-        pairs.push({ front: item.dataUrl, back: '' });
-      }
-    }
-
-    const total = pairs.length;
+    const total = state.batchPhotos.length;
     const projIds = Array.from(state.batchProjectIds);
     const baseTags = Array.from(state.batchTags);
-    const priv = isAdmin() ? $('batchPrivate').checked : false;
+    const shareObj = buildShareFields(state.batchShareMode, state.batchSharedWith);
     const actor = (state.auth && state.auth.name) || 'メンバー';
 
     $('btnBatchRunAi').disabled = true;
     $('btnBatchSaveOnly').disabled = true;
     $('batchProgressWrap').classList.remove('hidden');
 
-    let doneCount = 0;
+    let registeredCount = 0;
     let aiSuccess = 0;
     for (let i = 0; i < total; i++) {
-      const { front, back } = pairs[i];
+      const front = state.batchPhotos[i].dataUrl;
       $('batchProgressText').textContent = runAi
-        ? `✨ AI解析中... (${i + 1} / ${total}件)`
-        : `📦 保存中... (${i + 1} / ${total}件)`;
+        ? `✨ AI解析中... (${i + 1} / ${total}枚目)`
+        : `📦 保存中... (${i + 1} / ${total}枚目)`;
       $('batchProgressFill').style.width = `${Math.round(((i + 0.3) / total) * 100)}%`;
 
-      let ocrData = null;
+      let extractedList = [];
       let ocrStatus = 'pending';
       if (runAi && navigator.onLine) {
         try {
-          ocrData = await callOcrWorker(front, back);
-          ocrStatus = 'done';
-          aiSuccess++;
+          extractedList = await callOcrWorker([front]);
+          if (extractedList.length > 0) {
+            ocrStatus = 'done';
+            aiSuccess += extractedList.length;
+          }
         } catch {
           ocrStatus = 'pending';
         }
       }
 
-      const tags = new Set(baseTags);
-      if (ocrData && Array.isArray(ocrData.suggestedTags)) {
-        ocrData.suggestedTags.forEach((t) => tags.add(t));
+      if (!extractedList.length) {
+        extractedList = [{}];
       }
 
-      const now = Date.now() + i;
-      const cardObj = {
-        id: genId('c'),
-        company: (ocrData && ocrData.company) || '',
-        companyKana: (ocrData && ocrData.companyKana) || '',
-        dept: (ocrData && ocrData.dept) || '',
-        title: (ocrData && ocrData.title) || '',
-        name: (ocrData && ocrData.name) || '',
-        nameKana: (ocrData && ocrData.nameKana) || '',
-        tel: (ocrData && ocrData.tel) || '',
-        mobile: (ocrData && ocrData.mobile) || '',
-        fax: (ocrData && ocrData.fax) || '',
-        email: (ocrData && ocrData.email) || '',
-        zip: (ocrData && ocrData.zip) || '',
-        address: (ocrData && ocrData.address) || '',
-        url: (ocrData && ocrData.url) || '',
-        tags: Array.from(tags),
-        projectIds: projIds,
-        exchangeDate: todayStr(),
-        memo: (ocrData && ocrData.memo) || '',
-        isPrivate: priv,
-        frontMediaId: genId('cm'),
-        backMediaId: back ? genId('cm') : '',
-        ocrStatus,
-        history: [],
-        createdBy: state.auth.uid,
-        createdByName: actor,
-        createdAt: now,
-        updatedAt: now,
-        updatedBy: actor,
-      };
+      for (let j = 0; j < extractedList.length; j++) {
+        const ocrData = extractedList[j];
+        const tags = new Set(baseTags);
+        if (ocrData && Array.isArray(ocrData.suggestedTags)) {
+          ocrData.suggestedTags.forEach((t) => tags.add(t));
+        }
 
-      await persistCardRecord(cardObj, front, back);
-      doneCount++;
-      $('batchProgressFill').style.width = `${Math.round((doneCount / total) * 100)}%`;
+        const now = Date.now() + i * 10 + j;
+        const cardObj = {
+          id: genId('c'),
+          company: (ocrData && ocrData.company) || '',
+          companyKana: (ocrData && ocrData.companyKana) || '',
+          dept: (ocrData && ocrData.dept) || '',
+          title: (ocrData && ocrData.title) || '',
+          name: (ocrData && ocrData.name) || '',
+          nameKana: (ocrData && ocrData.nameKana) || '',
+          tel: (ocrData && ocrData.tel) || '',
+          mobile: (ocrData && ocrData.mobile) || '',
+          fax: (ocrData && ocrData.fax) || '',
+          email: (ocrData && ocrData.email) || '',
+          zip: (ocrData && ocrData.zip) || '',
+          address: (ocrData && ocrData.address) || '',
+          url: (ocrData && ocrData.url) || '',
+          tags: Array.from(tags),
+          projectIds: projIds,
+          exchangeDate: todayStr(),
+          memo: (ocrData && ocrData.memo) || '',
+          ...shareObj,
+          frontMediaId: genId('cm'),
+          backMediaId: '',
+          ocrStatus,
+          history: [],
+          createdBy: state.auth.uid,
+          createdByName: actor,
+          createdAt: now,
+          updatedAt: now,
+          updatedBy: actor,
+        };
+
+        await persistCardRecord(cardObj, front, '');
+        registeredCount++;
+      }
+      $('batchProgressFill').style.width = `${Math.round(((i + 1) / total) * 100)}%`;
     }
 
     $('btnBatchRunAi').disabled = false;
@@ -4201,8 +4983,8 @@ button {
     renderFilterStrip();
     renderCurrentView();
     showToast(runAi
-      ? `${doneCount}件の名刺を登録しました（AI解析成功：${aiSuccess}件）`
-      : `${doneCount}件の名刺写真を保存しました（後で一括AI解析できます）`, 3400);
+      ? `${registeredCount}件の名刺を登録しました（AI解析成功：${aiSuccess}件）`
+      : `${registeredCount}件の名刺写真を保存しました（後で一括AI解析できます）`, 3400);
   }
 
   async function batchParsePendingCards() {
@@ -4229,7 +5011,8 @@ button {
         const fUrl = await getMediaDataUrl(c.frontMediaId);
         const bUrl = c.backMediaId ? await getMediaDataUrl(c.backMediaId) : '';
         if (!fUrl) continue;
-        const d = await callOcrWorker(fUrl, bUrl);
+        const dList = await callOcrWorker([fUrl, bUrl].filter(Boolean));
+        const d = dList[0] || {};
         const tags = Array.from(new Set([...(c.tags || []), ...(d.suggestedTags || [])]));
         const updated = {
           ...c,
@@ -4483,7 +5266,7 @@ button {
   async function openDetailModal(cardId) {
     const c = state.cards.find((x) => x.id === cardId);
     if (!c) return;
-    if (c.isPrivate && !isAdmin()) return;
+    if (!canCurrentUserViewCard(c)) return;
 
     state.detailCardId = cardId;
     state.detailSide = 'front';
@@ -4541,8 +5324,9 @@ button {
         ${c.nameKana ? `<div style="font-size:11.5px;color:var(--text-muted);">${escHtml(c.nameKana)}</div>` : ''}
         ${(c.dept || c.title) ? `<div style="font-size:13.5px;color:var(--text-sub);margin-top:4px;">${escHtml([c.dept, c.title].filter(Boolean).join(' ／ '))}</div>` : ''}
         <div class="tag-row" style="margin-top:8px;align-items:center;">
-          ${(isAdmin() && c.isPrivate) ? '<span class="tag-pill priv">🔒 社長限定（非公開）</span>' : ''}
+          ${getShareBadgeHtml(c)}
           ${projsHtml}${tagsHtml}
+          <button type="button" class="quick-proj-btn" id="btnQuickShareOpen">👥 共有先を変更</button>
           <button type="button" class="quick-proj-btn" id="btnQuickProjOpen">＋ 現場を編集</button>
         </div>
       </div>
@@ -4616,6 +5400,7 @@ button {
     $('btnExportVcard').onclick = () => downloadVCard(c);
     $('btnShareHirotalk').onclick = () => shareToHirotalk(c);
     $('btnShareCardQr').onclick = () => openQrModal('card', c);
+    $('btnQuickShareOpen').onclick = () => openQuickShareModal(c.id);
     $('btnQuickProjOpen').onclick = () => openQuickProjModal(c.id);
     $('btnQuickMemoAdd').onclick = () => appendQuickMemo(c.id);
     if (c.email) {
@@ -4861,7 +5646,10 @@ button {
           <div class="user-row">
             <div class="user-row-info">
               <div class="user-row-name">${escHtml(u.name || '名称未設定')}</div>
-              <div class="user-row-meta">${escHtml(u.company || '所属なし')} ${u.loginId ? `/ ID:${escHtml(u.loginId)}` : ''}</div>
+              <div class="user-row-meta">
+                ${u.loginId ? `<span class="user-id-tag">ID: ${escHtml(u.loginId)}</span>` : '<span style="opacity:0.7;">ID未設定</span> '}
+                ${escHtml(u.company || '所属なし')}
+              </div>
             </div>
             <div class="user-row-btns">
               <button type="button" class="btn btn-ok btn-sm" data-uact="approve" data-uid="${escHtml(u.uid)}">承認</button>
@@ -4873,21 +5661,26 @@ button {
 
     $('ownerApprovedList').innerHTML = active.length
       ? active.map((u) => `
-          <div class="user-row">
+          <div class="user-row" style="flex-wrap:wrap;">
             <div class="user-row-info">
               <div class="user-row-name">
                 ${u.role === 'admin' ? '👑 ' : ''}${escHtml(u.name || '名称未設定')}
                 ${u.status === 'suspended' ? '<span style="color:#FCA5A5;font-size:11px;">（停止中）</span>' : ''}
               </div>
-              <div class="user-row-meta">${escHtml(u.company || '所属なし')}</div>
+              <div class="user-row-meta" style="margin-top:4px;">
+                ${u.loginId ? `<span class="user-id-tag">ID: ${escHtml(u.loginId)}</span>` : '<span style="color:#FCD34D;font-size:11px;margin-right:4px;">ID未設定</span>'}
+                ${u.pwHash ? (u.mustChangePw ? '<span style="color:#FCD34D;font-size:10.5px;">仮PW中</span>' : '<span style="color:#6EE7B7;font-size:10.5px;">PW済</span>') : '<span style="color:var(--text-muted);font-size:10.5px;">PW未設定</span>'}
+                ${u.company ? ` / ${escHtml(u.company)}` : ''}
+              </div>
             </div>
             <div class="user-row-btns">
+              <button type="button" class="btn btn-gold-outline btn-sm" data-uact="resetpw" data-uid="${escHtml(u.uid)}" style="padding:6px 9px;font-size:11.5px;">🔑 PW再設定</button>
               ${u.uid !== state.auth.uid ? (
                 u.status === 'suspended'
-                  ? `<button type="button" class="btn btn-ok btn-sm" data-uact="approve" data-uid="${escHtml(u.uid)}">再開</button>`
-                  : `<button type="button" class="btn btn-outline btn-sm" data-uact="suspend" data-uid="${escHtml(u.uid)}">停止</button>`
-              ) : '<span style="font-size:11px;color:var(--gold-bright);">ご本人</span>'}
-              ${u.uid !== state.auth.uid ? `<button type="button" class="btn btn-danger btn-sm" data-uact="reject" data-uid="${escHtml(u.uid)}">削除</button>` : ''}
+                  ? `<button type="button" class="btn btn-ok btn-sm" data-uact="approve" data-uid="${escHtml(u.uid)}" style="padding:6px 9px;font-size:11.5px;">再開</button>`
+                  : `<button type="button" class="btn btn-outline btn-sm" data-uact="suspend" data-uid="${escHtml(u.uid)}" style="padding:6px 9px;font-size:11.5px;">停止</button>`
+              ) : '<span style="font-size:11px;color:var(--gold-bright);align-self:center;padding:0 4px;">ご本人</span>'}
+              ${u.uid !== state.auth.uid ? `<button type="button" class="btn btn-danger btn-sm" data-uact="reject" data-uid="${escHtml(u.uid)}" style="padding:6px 9px;font-size:11.5px;">削除</button>` : ''}
             </div>
           </div>
         `).join('')
@@ -4913,8 +5706,105 @@ button {
       : `<div style="font-size:12px;color:var(--text-muted);">未招待のHIROタスクメンバーはいません</div>`;
   }
 
+  function openPwResetModal(uid) {
+    const u = state.allCardUsers && state.allCardUsers[uid];
+    if (!u) return;
+    state.pwResetTargetUid = uid;
+    state.pwResetLastCopyText = '';
+    $('pwResetTargetInfo').textContent = `対象メンバー：${u.name || '名称未設定'}${u.company ? `（${u.company}）` : ''}`;
+    $('resetTargetLoginId').value = u.loginId || '';
+    $('resetTempPw').value = generateTempPassword(6);
+    $('pwResetDoneBox').classList.add('hidden');
+    $('btnExecutePwReset').disabled = false;
+    $('btnExecutePwReset').textContent = '仮PWを確定する';
+    $('pwResetModal').classList.remove('hidden');
+  }
+
+  async function executeOwnerPwReset() {
+    if (!isAdmin() || !state.pwResetTargetUid) return;
+    if (!navigator.onLine) {
+      showToast('オフラインのため更新できません');
+      return;
+    }
+    const uid = state.pwResetTargetUid;
+    const loginId = $('resetTargetLoginId').value.trim();
+    const tempPw = $('resetTempPw').value.trim();
+    if (!loginId || loginId.length < 2) {
+      showToast('ログインIDを2文字以上で入力してください');
+      return;
+    }
+    if (/\s/.test(loginId)) {
+      showToast('ログインIDにスペースは使えません');
+      return;
+    }
+    if (!tempPw || tempPw.length < 4) {
+      showToast('仮パスワードは4文字以上で入力してください');
+      return;
+    }
+
+    const btn = $('btnExecutePwReset');
+    btn.disabled = true;
+    btn.textContent = '設定中...';
+    try {
+      const usersObj = (await fbGet('cards/users')) || {};
+      const lowerId = loginId.toLowerCase();
+      for (const [k, u] of Object.entries(usersObj)) {
+        if (k !== uid && u && u.loginId && String(u.loginId).trim().toLowerCase() === lowerId) {
+          showToast('このログインIDは他のメンバーが使用中です');
+          btn.disabled = false;
+          btn.textContent = '仮PWを確定する';
+          return;
+        }
+      }
+
+      const pwHash = await hashPassword(tempPw);
+      const patch = {
+        loginId,
+        pwHash,
+        mustChangePw: true,
+        updatedAt: Date.now(),
+      };
+      await fbPatch(`cards/users/${uid}`, patch);
+      if (state.allCardUsers[uid]) {
+        state.allCardUsers[uid] = { ...state.allCardUsers[uid], ...patch };
+      }
+      if (state.auth && state.auth.uid === uid) {
+        state.auth = { ...state.auth, ...patch };
+        await idbPut('kv', state.auth, 'auth').catch(() => {});
+        updateAccountAlertBadge();
+      }
+      renderOwnerMembers();
+
+      const targetName = (state.allCardUsers[uid] && state.allCardUsers[uid].name) || '';
+      const copyText = [
+        `【HIROcard ログイン情報】${targetName ? `（${targetName} 様）` : ''}`,
+        `URL：${APP_PUBLIC_URL}`,
+        `ログインID：${loginId}`,
+        `仮パスワード：${tempPw}`,
+        '※ログイン後、右上の👤（アカウント設定）からご自身のパスワードへ変更してください。',
+      ].join('\n');
+      state.pwResetLastCopyText = copyText;
+      $('pwResetSummaryText').textContent = `ログインID：${loginId}\n仮パスワード：${tempPw}`;
+      $('pwResetDoneBox').classList.remove('hidden');
+      showToast('🔑 仮パスワードを設定しました');
+    } catch {
+      showToast('再設定に失敗しました');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '仮PWを再確定する';
+    }
+  }
+
   async function handleOwnerUserAction(action, uid) {
-    if (!isAdmin() || !navigator.onLine) return;
+    if (!isAdmin()) return;
+    if (action === 'resetpw') {
+      openPwResetModal(uid);
+      return;
+    }
+    if (!navigator.onLine) {
+      showToast('オフラインのため更新できません');
+      return;
+    }
     try {
       if (action === 'approve') {
         await fbPatch(`cards/users/${uid}`, { status: 'approved', updatedAt: Date.now() });
@@ -4992,6 +5882,27 @@ button {
     $('btnMailDefault').setAttribute('href', `mailto:${encodeURIComponent(email)}`);
     $('btnMailGmailWeb').setAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`);
     $('mailModal').classList.remove('hidden');
+  }
+
+  function openQuickShareModal(cardId) {
+    const c = state.cards.find((x) => x.id === cardId);
+    if (!c) return;
+    state.quickShareCardId = cardId;
+    state.quickShareMode = c.shareMode || (c.isPrivate ? 'private' : 'all');
+    state.quickSharedWith = new Set(c.sharedWith || []);
+    $('quickShareCardLabel').textContent = `${c.company ? c.company + ' ／ ' : ''}${c.name || '名刺'}`;
+    updateQuickShareUI();
+    $('quickShareModal').classList.remove('hidden');
+  }
+
+  function updateQuickShareUI() {
+    document.querySelectorAll('[data-qsharemode]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-qsharemode') === state.quickShareMode);
+    });
+    $('quickShareMembersWrap').classList.toggle('hidden', state.quickShareMode !== 'members');
+    if (state.quickShareMode === 'members') {
+      renderShareMembersChips('quickShareMembersChips', state.quickSharedWith, 'data-qshareuid');
+    }
   }
 
   function openQuickProjModal(cardId) {
@@ -5478,18 +6389,41 @@ button {
       el.addEventListener('click', (e) => registerLogoTap(el, e));
     });
 
-    // 承認ゲート
+    // 承認ゲート（v1.4 ID・PWログイン／新規登録タブ）
+    document.querySelectorAll('[data-gtab]').forEach((btn) => {
+      btn.addEventListener('click', () => setGateTab(btn.getAttribute('data-gtab')));
+    });
+    $('btnGateLogin').addEventListener('click', loginWithIdPassword);
+    $('loginPwInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loginWithIdPassword();
+    });
     $('btnGateOwnerPin').addEventListener('click', openPinModal);
     $('btnGateSubmit').addEventListener('click', submitAccessRequest);
-    $('btnGateCheckInvite').addEventListener('click', submitAccessRequest);
     $('btnGateRecheck').addEventListener('click', recheckApproval);
     const resetGate = async () => {
       state.auth = null;
       await idbDelete('kv', 'auth').catch(() => {});
-      showGate('form');
+      showGate('form', 'login');
     };
     $('btnGateReset').addEventListener('click', resetGate);
     $('btnGateReset2').addEventListener('click', resetGate);
+
+    // アカウント設定（ID・PW登録/変更・ログアウト）
+    $('btnAccountModal').addEventListener('click', openAccountModal);
+    $('btnSaveAccount').addEventListener('click', saveAccountSettings);
+    $('btnCopyAppUrl').addEventListener('click', () => copyTextWithToast(APP_PUBLIC_URL, 'アプリURL'));
+    $('btnLogout').addEventListener('click', logoutCurrentUser);
+
+    // オーナー用 パスワード再設定モーダル
+    $('btnRegenTempPw').addEventListener('click', () => {
+      $('resetTempPw').value = generateTempPassword(6);
+    });
+    $('btnExecutePwReset').addEventListener('click', executeOwnerPwReset);
+    $('btnCopyResetInfo').addEventListener('click', () => {
+      if (state.pwResetLastCopyText) {
+        copyTextWithToast(state.pwResetLastCopyText, 'LINE送信用ログイン情報');
+      }
+    });
 
     // オーナーPIN認証
     $('btnPinVerify').addEventListener('click', async () => {
@@ -5608,49 +6542,91 @@ button {
       if (e.target === $('zoomModal')) $('zoomModal').classList.add('hidden');
     });
 
-    // 表面・裏面写真選択＆回転
+    // 表面写真選択（複数選択・追加対応）＆回転
     $('btnCamFront').addEventListener('click', () => $('fileCamFront').click());
     $('btnAlbFront').addEventListener('click', () => $('fileAlbFront').click());
-    $('btnCamBack').addEventListener('click', () => $('fileCamBack').click());
-    $('btnAlbBack').addEventListener('click', () => $('fileAlbBack').click());
 
-    const bindPhotoFile = (inputId, side) => {
-      $(inputId).addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        e.target.value = '';
-        if (!file) return;
-        try {
-          const dataUrl = await compressImageFile(file);
-          if (side === 'front') state.editFrontDataUrl = dataUrl;
-          else state.editBackDataUrl = dataUrl;
-          renderEditPhotos();
-        } catch {
-          showToast('画像の読み込みに失敗しました');
+    const handleEditPhotoFiles = async (files) => {
+      const arr = Array.from(files || []);
+      if (!arr.length) return;
+      try {
+        for (const f of arr) {
+          const dataUrl = await compressImageFile(f);
+          if (!state.editFrontDataUrl) {
+            state.editFrontDataUrl = dataUrl;
+          } else {
+            state.editExtraFrontDataUrls.push(dataUrl);
+          }
         }
-      });
+        renderEditPhotos();
+        if (state.editExtraFrontDataUrls.length > 0) {
+          showToast(`📸 計${1 + state.editExtraFrontDataUrls.length}枚選択中。「AI自動読み取り」で全員分抽出できます`, 2800);
+        }
+      } catch {
+        showToast('画像の読み込みに失敗しました');
+      }
     };
-    bindPhotoFile('fileCamFront', 'front');
-    bindPhotoFile('fileAlbFront', 'front');
-    bindPhotoFile('fileCamBack', 'back');
-    bindPhotoFile('fileAlbBack', 'back');
+    $('fileCamFront').addEventListener('change', async (e) => {
+      await handleEditPhotoFiles(e.target.files);
+      e.target.value = '';
+    });
+    $('fileAlbFront').addEventListener('change', async (e) => {
+      await handleEditPhotoFiles(e.target.files);
+      e.target.value = '';
+    });
 
     $('btnRotateFront').addEventListener('click', async () => {
       if (!state.editFrontDataUrl) return;
       state.editFrontDataUrl = await rotateDataUrl90(state.editFrontDataUrl);
       renderEditPhotos();
     });
-    $('btnRotateBack').addEventListener('click', async () => {
-      if (!state.editBackDataUrl) return;
-      state.editBackDataUrl = await rotateDataUrl90(state.editBackDataUrl);
-      renderEditPhotos();
-    });
     $('btnClearFront').addEventListener('click', () => {
       state.editFrontDataUrl = '';
+      state.editExtraFrontDataUrls = [];
+      state.multiExtractedCards = [];
+      renderEditPhotos();
+      renderMultiExtractedList();
+    });
+    $('editExtraPhotosStrip').addEventListener('click', (e) => {
+      const item = e.target.closest('[data-efdel]');
+      if (!item) return;
+      state.editExtraFrontDataUrls.splice(Number(item.getAttribute('data-efdel')), 1);
       renderEditPhotos();
     });
-    $('btnClearBack').addEventListener('click', () => {
-      state.editBackDataUrl = '';
-      renderEditPhotos();
+
+    // 共有範囲・メンバー選択＆複数カード展開リスト操作
+    document.querySelectorAll('[data-sharemode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.editShareMode = btn.getAttribute('data-sharemode');
+        updateEditShareUI();
+      });
+    });
+    $('editShareMembersChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-eshareuid]');
+      if (!btn) return;
+      const uid = btn.getAttribute('data-eshareuid');
+      if (state.editSharedWith.has(uid)) state.editSharedWith.delete(uid);
+      else state.editSharedWith.add(uid);
+      updateEditShareUI();
+    });
+    $('btnCancelMultiMode').addEventListener('click', () => {
+      state.multiExtractedCards = [];
+      renderMultiExtractedList();
+    });
+    $('multiExtractedList').addEventListener('input', (e) => {
+      const inp = e.target.closest('[data-mc-field]');
+      if (!inp) return;
+      const idx = Number(inp.getAttribute('data-mc-i'));
+      const field = inp.getAttribute('data-mc-field');
+      if (state.multiExtractedCards[idx]) {
+        state.multiExtractedCards[idx][field] = inp.value;
+      }
+    });
+    $('multiExtractedList').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-mc-del]');
+      if (!del) return;
+      state.multiExtractedCards.splice(Number(del.getAttribute('data-mc-del')), 1);
+      renderMultiExtractedList();
     });
 
     // AI自動読み取り & テキスト振分 & 音声入力
@@ -5920,13 +6896,50 @@ button {
       renderEditChips();
     });
 
-    $('btnBatchModeSingle').addEventListener('click', () => {
-      state.batchMode = 'single';
-      updateBatchModeUI();
+    document.querySelectorAll('[data-bsharemode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.batchShareMode = btn.getAttribute('data-bsharemode');
+        updateBatchShareUI();
+      });
     });
-    $('btnBatchModePair').addEventListener('click', () => {
-      state.batchMode = 'pair';
-      updateBatchModeUI();
+    $('batchShareMembersChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bshareuid]');
+      if (!btn) return;
+      const uid = btn.getAttribute('data-bshareuid');
+      if (state.batchSharedWith.has(uid)) state.batchSharedWith.delete(uid);
+      else state.batchSharedWith.add(uid);
+      updateBatchShareUI();
+    });
+    document.querySelectorAll('[data-qsharemode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.quickShareMode = btn.getAttribute('data-qsharemode');
+        updateQuickShareUI();
+      });
+    });
+    $('quickShareMembersChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qshareuid]');
+      if (!btn) return;
+      const uid = btn.getAttribute('data-qshareuid');
+      if (state.quickSharedWith.has(uid)) state.quickSharedWith.delete(uid);
+      else state.quickSharedWith.add(uid);
+      updateQuickShareUI();
+    });
+    $('btnQuickShareSave').addEventListener('click', async () => {
+      const c = state.cards.find((x) => x.id === state.quickShareCardId);
+      if (!c) return;
+      const shareObj = buildShareFields(state.quickShareMode, state.quickSharedWith);
+      const updated = {
+        ...c,
+        ...shareObj,
+        updatedAt: Date.now(),
+        updatedBy: (state.auth && state.auth.name) || 'メンバー',
+      };
+      await persistCardRecord(updated, '', '');
+      $('quickShareModal').classList.add('hidden');
+      renderFilterStrip();
+      renderCurrentView();
+      openDetailModal(c.id);
+      showToast('👥 共有範囲・反映先を更新しました');
     });
     $('batchProjSearch').addEventListener('input', (e) => {
       state.batchProjQuery = e.target.value;

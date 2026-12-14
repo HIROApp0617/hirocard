@@ -1,5 +1,5 @@
-// HIROcard Service Worker v1.2.3 (Zero-dependency, iOS PWA optimized)
-const CACHE_NAME = 'hirocard-shell-v1.2.3';
+// HIROcard Service Worker v1.4.0 (Zero-dependency, iOS PWA optimized)
+const CACHE_NAME = 'hirocard-shell-v1.4.0';
 const APP_SHELL = [
   './',
   './index.html',
