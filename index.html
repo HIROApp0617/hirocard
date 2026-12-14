@@ -672,6 +672,14 @@ button {
   padding: 18px;
 }
 
+#dupModal, #pasteModal, #mailModal, #quickProjModal {
+  z-index: 260;
+}
+
+#pinModal {
+  z-index: 950;
+}
+
 .sheet {
   width: 100%;
   max-width: 600px;
@@ -1746,7 +1754,7 @@ button {
     </div>
 
     <div style="margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.2.2</span>
+      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.2.3</span>
       <button id="btnGateOwnerPin" type="button" style="font-size:11.5px;color:var(--gold-bright);font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);">
         👑 オーナーPIN認証
       </button>
