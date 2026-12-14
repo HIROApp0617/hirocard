@@ -53,6 +53,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
   overflow: hidden;
+  touch-action: manipulation;
 }
 
 button, input, select, textarea {
@@ -110,9 +111,18 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  padding: 12px 24px;
+  border-radius: 16px;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
   cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.gate-logo-wrap.tap-pulse, .brand-tap.tap-pulse {
+  transform: scale(0.94);
 }
 
 .gate-logo-img {
@@ -175,8 +185,14 @@ button {
   display: flex;
   align-items: center;
   gap: 9px;
+  padding: 4px 6px;
+  border-radius: 10px;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
   cursor: pointer;
+  transition: transform 0.08s ease;
 }
 
 .brand-icon {
@@ -1728,6 +1744,13 @@ button {
       </div>
       <button id="btnGateReset2" class="btn btn-outline" type="button">別のアカウントで申請する</button>
     </div>
+
+    <div style="margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.2.2</span>
+      <button id="btnGateOwnerPin" type="button" style="font-size:11.5px;color:var(--gold-bright);font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);">
+        👑 オーナーPIN認証
+      </button>
+    </div>
   </div>
 </div>
 
@@ -2543,7 +2566,8 @@ button {
     detailCardId: null,
     detailSide: 'front',
     // ロゴ5連打トラッカー
-    logoTaps: []
+    logoTaps: [],
+    lastLogoEventAt: 0
   };
 
   /* =========================================================================
@@ -2839,11 +2863,27 @@ button {
   /* =========================================================================
    * 7. 認証・承認ゲート・隠しオーナー機能（5連打 / ?owner=1）
    * ========================================================================= */
-  function registerLogoTap() {
+  function registerLogoTap(el, e) {
+    if (e && e.cancelable) {
+      try { e.preventDefault(); } catch {}
+    }
     const now = Date.now();
-    state.logoTaps = state.logoTaps.filter((t) => now - t <= 3000);
+    // 同一タップから発生する pointerdown / touchstart / click の重複発火だけを除外（45ms以内）
+    if (now - state.lastLogoEventAt < 45) return;
+    state.lastLogoEventAt = now;
+
+    if (el) {
+      el.classList.add('tap-pulse');
+      setTimeout(() => el.classList.remove('tap-pulse'), 90);
+    }
+
+    state.logoTaps = state.logoTaps.filter((t) => now - t <= 4500);
     state.logoTaps.push(now);
-    if (state.logoTaps.length >= 5) {
+    const cnt = state.logoTaps.length;
+    if (cnt === 3 || cnt === 4) {
+      showToast(`👑 オーナー認証まであと ${5 - cnt} 回タップ`, 1200);
+    }
+    if (cnt >= 5) {
       state.logoTaps = [];
       openPinModal();
     }
@@ -5421,11 +5461,17 @@ button {
    * 16. イベントバインディング
    * ========================================================================= */
   function bindEvents() {
-    // ロゴ5連打（ゲート＆メイン両方）
-    $('gateLogoTap').addEventListener('click', registerLogoTap);
-    $('headerLogoTap').addEventListener('click', registerLogoTap);
+    // ロゴ5連打（iPhoneの超高速連打・ダブルタップズーム完全対策済み）
+    ['gateLogoTap', 'headerLogoTap'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('pointerdown', (e) => registerLogoTap(el, e));
+      el.addEventListener('touchstart', (e) => registerLogoTap(el, e), { passive: false });
+      el.addEventListener('click', (e) => registerLogoTap(el, e));
+    });
 
     // 承認ゲート
+    $('btnGateOwnerPin').addEventListener('click', openPinModal);
     $('btnGateSubmit').addEventListener('click', submitAccessRequest);
     $('btnGateCheckInvite').addEventListener('click', submitAccessRequest);
     $('btnGateRecheck').addEventListener('click', recheckApproval);
