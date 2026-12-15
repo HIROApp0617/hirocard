@@ -1942,7 +1942,7 @@ button {
     </div>
 
     <div style="margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;gap:8px;">
-      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.4.0</span>
+      <span style="font-size:11px;color:var(--text-muted);">HIROcard v1.4.1</span>
       <button id="btnGateOwnerPin" type="button" style="font-size:11.5px;color:var(--gold-bright);font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);">
         👑 オーナーPIN認証
       </button>
@@ -3705,8 +3705,7 @@ button {
   }
 
   async function logoutCurrentUser() {
-    if (!confirm('ログアウトしますか？
-再度ログイン画面が表示されます。')) return;
+    if (!confirm('ログアウトしますか？\n再度ログイン画面が表示されます。')) return;
     state.auth = null;
     localStorage.removeItem('hirocard_uid');
     await idbDelete('kv', 'auth').catch(() => {});
@@ -4493,6 +4492,76 @@ button {
       btn.innerHTML = '✨ AI自動読み取り（複数人対応）';
     }
   }
+
+  // テキスト貼り付け自動振り分け（オフライン／iPhoneライブテキスト補助）
+  function parsePastedCardText(raw) {
+    const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const out = {};
+    const emailM = raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    if (emailM) out.email = emailM[0];
+    const urlM = raw.match(/https?:\/\/[^\s]+/i);
+    if (urlM) out.url = urlM[0];
+    const zipM = raw.match(/〒?\s*(\d{3}[-ー－]\d{4})/);
+    if (zipM) out.zip = zipM[1].replace(/[ー－]/g, '-');
+
+    const phones = raw.match(/(?:0\d{1,4}[-ー－\s]?\d{1,4}[-ー－\s]?\d{3,4})/g) || [];
+    for (const pRaw of phones) {
+      const p = pRaw.replace(/[ー－\s]/g, '-');
+      const idx = raw.indexOf(pRaw);
+      const before = raw.slice(Math.max(0, idx - 8), idx).toUpperCase();
+      if (before.includes('FAX') || before.includes('F:')) {
+        if (!out.fax) out.fax = p;
+      } else if (/^0[789]0/.test(p)) {
+        if (!out.mobile) out.mobile = p;
+      } else {
+        if (!out.tel) out.tel = p;
+      }
+    }
+
+    for (const line of lines) {
+      if (!out.company && /(株式会社|有限会社|合同会社|建築|建設|工業|工務店|電気|設備|塗装|設計|商会|商事|組)/.test(line)) {
+        out.company = line;
+      }
+      if (!out.address && /(都|道|府|県).+(市|区|町|村)/.test(line)) {
+        out.address = line.replace(/〒?\s*\d{3}[-ー－]\d{4}\s*/, '');
+      }
+      if (!out.title && /(代表取締役|社長|専務|常務|部長|課長|係長|主任|所長|現場代理人|マネージャー|店長)/.test(line)) {
+        out.title = line;
+      }
+    }
+    return out;
+  }
+
+  // 音声入力（Web Speech API）
+  function startVoiceInput(targetInputId, btnEl) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      showToast('このブラウザは音声入力に未対応です（iPhoneキーボードのマイクをご利用ください）', 3200);
+      return;
+    }
+    const rec = new SR();
+    rec.lang = 'ja-JP';
+    rec.interimResults = false;
+    btnEl.classList.add('recording');
+    btnEl.textContent = '🔴 聞き取り中...';
+    rec.onresult = (ev) => {
+      const text = ev.results[0][0].transcript;
+      const inp = $(targetInputId);
+      if (targetInputId === 'fMemo' && inp.value.trim()) {
+        inp.value = inp.value.trim() + '\n' + text;
+      } else {
+        inp.value = text;
+      }
+      showToast('音声を入力しました');
+    };
+    rec.onerror = () => showToast('音声認識を中止しました');
+    rec.onend = () => {
+      btnEl.classList.remove('recording');
+      btnEl.textContent = '🎤 音声入力';
+    };
+    rec.start();
+  }
+
   /* =========================================================================
    * 11. 保存・重複検知（異動・昇進履歴保存）
    * ========================================================================= */
